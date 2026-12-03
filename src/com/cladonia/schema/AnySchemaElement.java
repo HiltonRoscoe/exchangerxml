@@ -10,8 +10,8 @@ package com.cladonia.schema;
 
 import java.util.Enumeration;
 
-import org.exolab.castor.xml.schema.Schema;
-import org.exolab.castor.xml.schema.Wildcard;
+import com.cladonia.schema.xsd.Schema;
+import com.cladonia.schema.xsd.Wildcard;
 
 /**
  * The schema element Wildcard (any).

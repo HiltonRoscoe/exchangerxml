@@ -39,25 +39,25 @@ import com.cladonia.schema.SchemaElement;
 import com.cladonia.schema.SchemaAttribute;
 import com.cladonia.schema.SchemaModel;
 import com.cladonia.schema.AnySchemaElement;
-import org.exolab.castor.xml.schema.ElementDecl;
-import org.exolab.castor.xml.schema.XMLType;
-import org.exolab.castor.xml.schema.ComplexType;
-import org.exolab.castor.xml.schema.Group;
-import org.exolab.castor.xml.schema.Particle;
-import org.exolab.castor.xml.schema.Structure;
+import com.cladonia.schema.xsd.ElementDecl;
+import com.cladonia.schema.xsd.XMLType;
+import com.cladonia.schema.xsd.ComplexType;
+import com.cladonia.schema.xsd.Group;
+import com.cladonia.schema.xsd.Particle;
+import com.cladonia.schema.xsd.Structure;
 import java.util.Enumeration;
-import org.exolab.castor.xml.schema.Form;
-import org.exolab.castor.xml.schema.Schema;
+import com.cladonia.schema.xsd.Form;
+import com.cladonia.schema.xsd.Schema;
 import org.dom4j.QName;
-import org.exolab.castor.xml.schema.SimpleType;
+import com.cladonia.schema.xsd.SimpleType;
 import java.util.Stack;
-import org.exolab.castor.xml.schema.SimpleTypesFactory;
-import org.exolab.castor.xml.schema.Facet;
+import com.cladonia.schema.xsd.SimpleTypesFactory;
+import com.cladonia.schema.xsd.Facet;
 
-import org.exolab.castor.xml.schema.Union;
-import org.exolab.castor.xml.schema.simpletypes.ListType;
-import org.exolab.castor.xml.schema.ContentType;
-//import org.exolab.castor.xml.schema.SimpleContent;
+import com.cladonia.schema.xsd.Union;
+import com.cladonia.schema.xsd.simpletypes.ListType;
+import com.cladonia.schema.xsd.ContentType;
+//import com.cladonia.schema.xsd.SimpleContent;
 
 
 //import com.cladonia.schema.SchemaElement;
@@ -655,7 +655,7 @@ public class SchemaInstanceGenerator
     
     XMLType xmlType = elementDecl.getType();
     
-    //if (xmlType != null && xmlType.isComplexType() && !(((ComplexType)xmlType).getContentType().getType() == 4 /*org.exolab.castor.xml.schema.ContentType.SIMPLE*/ ))
+    //if (xmlType != null && xmlType.isComplexType() && !(((ComplexType)xmlType).getContentType().getType() == 4 /*com.cladonia.schema.xsd.ContentType.SIMPLE*/ ))
     if (xmlType != null && xmlType.isComplexType() && !((ComplexType)xmlType).isSimpleContent())
     {
       if (!recursive)
@@ -690,7 +690,7 @@ public class SchemaInstanceGenerator
      
       if (contentType != null)
       {
-        SimpleType st = (SimpleType)contentType.getSimpleType();
+        SimpleType st = ((ComplexType)xmlType).getSimpleType();
         
         if (st != null)
         {

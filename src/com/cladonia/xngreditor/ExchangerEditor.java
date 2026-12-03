@@ -75,7 +75,7 @@ import javax.swing.plaf.basic.BasicSplitPaneUI;
 import org.bounce.CenterLayout;
 import org.bounce.util.BrowserLauncher;
 import org.dom4j.Node;
-import org.exolab.castor.xml.schema.SchemaException;
+import com.cladonia.schema.xsd.SchemaException;
 import org.xml.sax.SAXParseException;
 
 import com.apple.eawt.Application;

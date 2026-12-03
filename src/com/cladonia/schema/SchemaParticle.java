@@ -10,8 +10,8 @@ package com.cladonia.schema;
 
 import java.util.Vector;
 
-import org.exolab.castor.xml.schema.Particle;
-import org.exolab.castor.xml.schema.Structure;
+import com.cladonia.schema.xsd.Particle;
+import com.cladonia.schema.xsd.Structure;
 
 /**
  * A node for the schema.

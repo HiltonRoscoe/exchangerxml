@@ -11,9 +11,9 @@ package com.cladonia.schema;
 import java.util.Enumeration;
 import java.util.Vector;
 
-import org.exolab.castor.xml.schema.Facet;
-import org.exolab.castor.xml.schema.SimpleType;
-import org.exolab.castor.xml.schema.XMLType;
+import com.cladonia.schema.xsd.Facet;
+import com.cladonia.schema.xsd.SimpleType;
+import com.cladonia.schema.xsd.XMLType;
 
 /**
  * The simple schema type.
