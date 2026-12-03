@@ -26,7 +26,6 @@ import javax.xml.transform.sax.SAXSource;
 import javax.xml.transform.stream.StreamResult;
 import javax.xml.transform.stream.StreamSource;
 
-import org.apache.avalon.framework.logger.Logger;
 import org.xml.sax.InputSource;
 import org.xml.sax.SAXException;
 import org.xml.sax.XMLReader;
@@ -149,7 +148,7 @@ public class TransformerUtilities {
 		}
 	}
 
-	private static class SystemLogger implements Logger{
+	private static class SystemLogger{
 	    /** Typecode for debugging messages. */
 	    public static final int LEVEL_DEBUG = 0;
 
@@ -355,7 +354,7 @@ public class TransformerUtilities {
 	        return m_logLevel <= LEVEL_FATAL;
 	    }
 
-	    public Logger getChildLogger( final String name ) {
+	    public SystemLogger getChildLogger( final String name ) {
 	        return this;
 	    }
 	}

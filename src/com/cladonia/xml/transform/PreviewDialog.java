@@ -31,11 +31,8 @@ import javax.swing.JToolBar;
 import javax.swing.SwingUtilities;
 import javax.swing.border.EmptyBorder;
 
-import org.apache.fop.apps.AWTStarter;
-import org.apache.fop.messaging.MessageEvent;
-import org.apache.fop.messaging.MessageListener;
+import org.apache.fop.apps.FOPException;
 import org.apache.fop.render.awt.AWTRenderer;
-import org.apache.fop.viewer.ProgressListener;
 import org.bounce.CenterLayout;
 
 import com.cladonia.xngreditor.XngrImageLoader;
@@ -44,7 +41,7 @@ import com.cladonia.xngreditor.XngrImageLoader;
 /**
  * Dialog and User Interface for Preview
  */
-public class PreviewDialog extends JDialog implements ProgressListener, MessageListener {
+public class PreviewDialog extends JDialog {
 	private static final int DEFAULT_ZOOM_INDEX = 3;
 
     private JFrame parent;
@@ -54,7 +51,6 @@ public class PreviewDialog extends JDialog implements ProgressListener, MessageL
 	private int zoomIndex = DEFAULT_ZOOM_INDEX;
 
     private AWTRenderer renderer;
-    private AWTStarter starter;
 
     protected JToolBar toolBar = new JToolBar();
 
@@ -131,7 +127,7 @@ public class PreviewDialog extends JDialog implements ProgressListener, MessageL
 
         this.setTitle( "FOP Output Window");
 
-        renderer.setScaleFactor( 100.0);
+        renderer.setScaleFactor(1.0);
 
 		JPanel toolbarPanel = new JPanel( new BorderLayout());
 		toolbarPanel.add( toolBar, BorderLayout.WEST);
@@ -192,7 +188,7 @@ public class PreviewDialog extends JDialog implements ProgressListener, MessageL
     private void goToPage( int number) {
         currentPage = number;
 
-        renderer.setPageNumber( number);
+        renderer.setCurrentPageNumber(number);
 
         showPage();
     }
@@ -212,7 +208,7 @@ public class PreviewDialog extends JDialog implements ProgressListener, MessageL
      * Shows the next page.
      */
     private void goToNextPage() {
-        if ( currentPage < renderer.getPageCount() - 1) {
+        if ( currentPage < renderer.getNumberOfPages() - 1) {
 	        currentPage++;
 
     	    goToPage( currentPage);
@@ -223,8 +219,8 @@ public class PreviewDialog extends JDialog implements ProgressListener, MessageL
      * Shows the last page.
      */
     private void goToLastPage() {
-        if ( currentPage != renderer.getPageCount() - 1) {
-	        currentPage = renderer.getPageCount() - 1;
+        if ( currentPage != renderer.getNumberOfPages() - 1) {
+	        currentPage = renderer.getNumberOfPages() - 1;
 
     	    goToPage(currentPage);
         }
@@ -302,7 +298,7 @@ public class PreviewDialog extends JDialog implements ProgressListener, MessageL
 		if ( zoomIndex < (zoom.length - 1)) {
 			zoomIndex++;
 
-			renderer.setScaleFactor( zoom[ zoomIndex]);
+			renderer.setScaleFactor(zoom[zoomIndex] / 100.0);
 			showPage();
 		}
     }
@@ -311,7 +307,7 @@ public class PreviewDialog extends JDialog implements ProgressListener, MessageL
     	if ( zoomIndex > 0) {
     		zoomIndex--;
 
-    		renderer.setScaleFactor( zoom[ zoomIndex]);
+    		renderer.setScaleFactor(zoom[zoomIndex] / 100.0);
     		showPage();
     	}
     }
@@ -392,8 +388,11 @@ public class PreviewDialog extends JDialog implements ProgressListener, MessageL
             BufferedImage pageImage = null;
             Graphics graphics = null;
 
-            renderer.render(currentPage);
-            pageImage = renderer.getLastRenderedPage();
+            try {
+                pageImage = renderer.getPageImage(currentPage);
+            } catch (FOPException e) {
+                return;
+            }
             if (pageImage == null)
                 return;
             graphics = pageImage.getGraphics();
@@ -403,81 +402,9 @@ public class PreviewDialog extends JDialog implements ProgressListener, MessageL
 
             previewImageLabel.setIcon(new ImageIcon(pageImage));
 
-            statisticsStatus.setText( "Page "+(currentPage + 1)+" of "+renderer.getPageCount()+" ("+(int)zoom[ zoomIndex]+"%)");
+            statisticsStatus.setText( "Page "+(currentPage + 1)+" of "+renderer.getNumberOfPages()+" ("+(int)zoom[ zoomIndex]+"%)");
 //	        System.out.println("<<< run");
         }
-    }
-
-    /**
-     * Called by MessageHandler if an error message or a
-     * log message is received.
-     */
-    public void processMessage(MessageEvent event) {
-//        String error = event.getMessage();
-//        String text = processStatus.getText();
-//        FontMetrics fmt = processStatus.getFontMetrics(processStatus.getFont());
-//      int width = processStatus.getWidth() - fmt.stringWidth("...");
-//        showProgress showIt;
-//
-//        if (event.getMessageType() == event.LOG) {
-//            if (!text.endsWith("\n")) {
-//                text = text + error;
-//                while (fmt.stringWidth(text) > width) {
-//                    text = text.substring(1);
-//                    width = processStatus.getWidth() - fmt.stringWidth("...");
-//                }
-//            } else
-//                text = error;
-//            progress(text);
-//        } else {
-//            error = error.trim();
-//            if (error.equals(">")) {
-//                text = text + error;
-//                while (fmt.stringWidth(text) > width) {
-//                    text = text.substring(1);
-//                    width = processStatus.getWidth() - fmt.stringWidth("...");
-//                }
-//                progress(processStatus.getText() + error);
-//                return;
-//            }
-//            if (error.equals(""))
-//                return;
-//            if (error.length() < 60) {
-//                showIt = new showProgress(error, true);
-//            } else {
-//                StringTokenizer tok = new StringTokenizer(error, " ");
-//                Vector labels = new Vector();
-//                StringBuffer buffer = new StringBuffer();
-//                String tmp, list[];
-//
-//                while (tok.hasMoreTokens()) {
-//                    tmp = tok.nextToken();
-//                    if ((buffer.length() + tmp.length() + 1) < 60) {
-//                        buffer.append(" ").append(tmp);
-//                    } else {
-//                        labels.add(buffer.toString());
-//                        buffer = new StringBuffer();
-//                        buffer.append(tmp);
-//                    }
-//                }
-//                labels.add(buffer.toString());
-//                list = new String[labels.size()];
-//                for (int i = 0; i < labels.size(); i++) {
-//                    list[i] = labels.get(i).toString();
-//                }
-//                showIt = new showProgress(list, true);
-//            }
-//            if (SwingUtilities.isEventDispatchThread()) {
-//                showIt.run();
-//            } else {
-//                try {
-//                    SwingUtilities.invokeAndWait(showIt);
-//                } catch (Exception e) {
-//                    e.printStackTrace();
-//                    progress(event.getMessage());
-//                }
-//            }
-//        }
     }
 
     public void reportException(Exception e) {

@@ -9,8 +9,8 @@
 package com.cladonia.xml.transform;
 
 import java.io.ByteArrayOutputStream;
+import java.io.File;
 import java.io.IOException;
-import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.net.URL;
 import java.util.Vector;
@@ -42,13 +42,12 @@ import net.sf.saxon.query.XQueryExpression;
 import net.sf.saxon.lib.TraceListener;
 import net.sf.saxon.trans.XPathException;
 
-import org.apache.avalon.framework.logger.Logger;
-import org.apache.fop.apps.Driver;
 import org.apache.fop.apps.FOPException;
-import org.apache.fop.messaging.MessageHandler;
+import org.apache.fop.apps.FOUserAgent;
+import org.apache.fop.apps.Fop;
+import org.apache.fop.apps.FopFactory;
+import org.apache.fop.apps.MimeConstants;
 import org.apache.fop.render.awt.AWTRenderer;
-import org.apache.fop.viewer.SecureResourceBundle;
-import org.apache.fop.viewer.UserMessage;
 import org.apache.xml.resolver.tools.CatalogResolver;
 import org.bounce.util.BrowserLauncher;
 import org.xml.sax.DTDHandler;
@@ -67,8 +66,6 @@ import com.cladonia.xngreditor.scenario.ScenarioProperties;
  */
 public class ScenarioProcessor {
 	private static final boolean DEBUG = false;
-
-	public static final String TRANSLATION_PATH = "/org/apache/fop/viewer/resources/";
 
 	public SystemLogger logger 					= null;
 	public TransformationErrorListener listener	= null;
@@ -345,23 +342,13 @@ public class ScenarioProcessor {
 	 * @param output the location of the output file.
 	 * @param format the output format: PDF, SVG or TXT.
 	 */
-	public void format( SAXSource document, Source stylesheet, Vector parameters, StreamResult output, int format) throws TransformerException, SAXException, IOException, FOPException	{
-		if (DEBUG) System.out.println( "ScenarioProcessor.format( "+document+", "+stylesheet+", "+parameters+", "+output+", "+format+")");
-	
-		Driver driver = new Driver();
+	public void format( SAXSource document, Source stylesheet, Vector parameters, StreamResult output, String mime) throws TransformerException, SAXException, IOException, FOPException	{
+		if (DEBUG) System.out.println( "ScenarioProcessor.format( "+document+", "+stylesheet+", "+parameters+", "+output+", "+mime+")");
 
-		MessageHandler.setScreenLogger( logger);
-
-		driver.setLogger( logger);
-		driver.setRenderer( format);
-		driver.setOutputStream( output.getOutputStream());
-		
-		if ( stylesheet != null) {
-			transform( document, stylesheet, parameters, new SAXResult( driver.getContentHandler()));
-		} else { // process fo directly
-		    driver.setInputSource( ((SAXSource)input).getInputSource());
-			driver.run();
-		}
+		FopFactory fopFactory = FopFactory.newInstance(new File(".").toURI());
+		FOUserAgent agent = fopFactory.newFOUserAgent();
+		Fop fop = fopFactory.newFop(mime, agent, output.getOutputStream());
+		pipe(document, stylesheet, parameters, fop);
 	}
 
 	/**
@@ -377,30 +364,17 @@ public class ScenarioProcessor {
 	public void format( JFrame parent, SAXSource document, Source stylesheet, Vector parameters) throws TransformerException, SAXException, IOException, FOPException	{
 		if (DEBUG) System.out.println( "ScenarioProcessor.format( "+document+", "+stylesheet+", "+parameters+")");
 	
-		Driver driver = new Driver();
-		driver.setLogger( logger);
-
-		MessageHandler.setScreenLogger( logger);
-
-		UserMessage.setTranslator( Translator.get().getTranslator());
-		
-		AWTRenderer renderer = new AWTRenderer( Translator.get().getTranslator());
+		FopFactory fopFactory = FopFactory.newInstance(new File(".").toURI());
+		FOUserAgent agent = fopFactory.newFOUserAgent();
+		AWTRenderer renderer = new AWTRenderer(agent);
+		agent.setRendererOverride(renderer);
 		PreviewDialog dialog = new PreviewDialog( parent, renderer);
 		dialog.setModal( false);
 		dialog.validate();
 		dialog.setLocationRelativeTo( parent);
 
-		renderer.setProgressListener( dialog);
-		renderer.setComponent( dialog);
-
-		driver.setRenderer( renderer);
-		
-		if ( stylesheet != null) {
-			transform( document, stylesheet, parameters, new SAXResult( driver.getContentHandler()));
-		} else { // process fo directly
-		    driver.setInputSource( ((SAXSource)input).getInputSource());
-			driver.run();
-		}
+		Fop fop = fopFactory.newFop(agent);
+		pipe(document, stylesheet, parameters, fop);
 
 		dialog.showPage();
 		//dialog.setVisible(true);
@@ -493,7 +467,17 @@ public class ScenarioProcessor {
 		}
 	}
 
-	private static class SystemLogger implements Logger{
+	private void pipe(SAXSource document, Source stylesheet, Vector parameters, Fop fop) throws TransformerException, SAXException, IOException, FOPException {
+		SAXResult result = new SAXResult(fop.getDefaultHandler());
+		if (stylesheet != null) {
+			transform(document, stylesheet, parameters, result);
+		} else {
+			Transformer identity = TransformerFactory.newInstance().newTransformer();
+			identity.transform(document != null ? document : input, result);
+		}
+	}
+
+	private static class SystemLogger{
 	    /** Typecode for debugging messages. */
 	    public static final int LEVEL_DEBUG = 0;
 
@@ -699,7 +683,7 @@ public class ScenarioProcessor {
 	        return m_logLevel <= LEVEL_FATAL;
 	    }
 
-	    public Logger getChildLogger( final String name ) {
+	    public SystemLogger getChildLogger( final String name ) {
 	        return this;
 	    }
 	}
@@ -765,67 +749,15 @@ public class ScenarioProcessor {
 //		}
 //	}
 
-	private static class Translator {
-		static Translator translator = null;
-		
-		public static Translator get() {
-			if ( translator == null) {
-				translator = new Translator();
-			}
-			
-			return translator;
-		}
-	
-		private SecureResourceBundle getTranslator() {
-		    String language = null;
-
-		    try {
-		        language = System.getProperty("user.language");
-		    } catch(SecurityException se) {
-		        // if this is running in a secure place
-		    }
-
-		    String path = TRANSLATION_PATH+"resources."+language;
-
-		    InputStream in = null;
-
-		    try {
-		        URL url = getClass().getResource(path);
-
-		        /* The following code was added by Alex Alishevskikh [alex@openmechanics.net]
-		           to fix for crashes on machines with unsupported user languages */
-		    if (url == null) {
-		            // if the given resource file not found, the english resource uses as default
-		            path = path.substring(0, path.lastIndexOf(".")) + ".en";
-		            url = getClass().getResource(path);
-		    }
-
-		        in = url.openStream();
-		    } catch (Exception ex) {
-				ex.printStackTrace();
-		    }
-			
-			SecureResourceBundle bundle = new SecureResourceBundle(in);
-		    bundle.setMissingEmphasized(false);
-
-		    return bundle;
-		}
-	}
-	
-	private static int convertFOPType( int type) {
-		int result = Driver.RENDER_PDF;
-		
-		if ( type == ScenarioProperties.FOP_TYPE_PDF) {
-			result = Driver.RENDER_PDF;
-		} else if ( type == ScenarioProperties.FOP_TYPE_PS) {
-			result = Driver.RENDER_PS;
+	private static String convertFOPType( int type) {
+		if ( type == ScenarioProperties.FOP_TYPE_PS) {
+			return MimeConstants.MIME_POSTSCRIPT;
 		} else if ( type == ScenarioProperties.FOP_TYPE_SVG) {
-			result = Driver.RENDER_SVG;
+			return MimeConstants.MIME_SVG;
 		} else if ( type == ScenarioProperties.FOP_TYPE_TXT) {
-			result = Driver.RENDER_TXT;
+			return MimeConstants.MIME_PLAIN_TEXT;
 		}
-		
-		return result;
+		return MimeConstants.MIME_PDF;
 	}
 
 //	public static class DummyEntityResolver implements EntityResolver {
