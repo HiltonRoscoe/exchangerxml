@@ -235,8 +235,7 @@
        ═══════════════════════════════════════════════ -->
   <dependencyManagement>
     <dependencies>
-      <!-- commons-codec 1.2 (pulled in by commons-httpclient) has known CVEs;
-           override to the current patched release. -->
+      <!-- commons-codec stays managed. HttpClient 5 and POI both use it. -->
       <dependency>
         <groupId>commons-codec</groupId><artifactId>commons-codec</artifactId><version>1.17.2</version>
       </dependency>
@@ -280,13 +279,18 @@
       <groupId>jaxen</groupId><artifactId>jaxen</artifactId><version>1.1.1</version>
       <exclusions>
         <exclusion><groupId>dom4j</groupId><artifactId>dom4j</artifactId></exclusion>
+        <exclusion><groupId>jdom</groupId><artifactId>jdom</artifactId></exclusion>
       </exclusions>
     </dependency>
     <dependency>
       <groupId>org.dom4j</groupId><artifactId>dom4j</artifactId><version>2.2.0</version>
     </dependency>
+    <!--
+      JDOM 2.0.6.1 replaces jdom:jdom 1.0. The package is org.jdom2.
+      This tree has no SAXBuilder call site; Rome 2 reads feeds through its own parser.
+    -->
     <dependency>
-      <groupId>jdom</groupId><artifactId>jdom</artifactId><version>1.0</version>
+      <groupId>org.jdom</groupId><artifactId>jdom2</artifactId><version>2.0.6.1</version>
     </dependency>
     <!--
       castor:castor:0.9.4.3 on Maven Central has a different API from the bundled JAR
@@ -415,16 +419,29 @@
     <dependency>
       <groupId>commons-net</groupId><artifactId>commons-net</artifactId><version>3.11.1</version>
     </dependency>
+    <!--
+      HttpClient 5.6.5 replaces commons-httpclient 3.0.1. The 3.x client is
+      what put junit 3.8.1 on the compile classpath.
+    -->
     <dependency>
-      <groupId>commons-httpclient</groupId><artifactId>commons-httpclient</artifactId><version>3.0.1</version>
+      <groupId>org.apache.httpcomponents.client5</groupId><artifactId>httpclient5</artifactId><version>5.6.5</version>
     </dependency>
     <dependency>
       <groupId>bsf</groupId><artifactId>bsf</artifactId><version>2.4.0</version>
     </dependency>
 
     <!-- ── WebDAV ── -->
+    <!--
+      Slide stays, but its commons-httpclient 2.0.2 and jdom 1.0 transitives
+      do not. Remote open and save use HttpClient 5, and nothing loads the
+      Slide classes that import org.jdom.
+    -->
     <dependency>
       <groupId>slide</groupId><artifactId>slide-webdavlib</artifactId><version>2.1</version>
+      <exclusions>
+        <exclusion><groupId>commons-httpclient</groupId><artifactId>commons-httpclient</artifactId></exclusion>
+        <exclusion><groupId>jdom</groupId><artifactId>jdom</artifactId></exclusion>
+      </exclusions>
     </dependency>
 
     <!-- ── Office file formats ── -->
@@ -451,17 +468,27 @@
     </dependency>
 
     <!-- ── Scripting ── -->
+    <!--
+      Rhino 1.9.2 replaces rhino:js 1.7R2. The editor shell stays in
+      com.cladonia.javascript.tools.shell, so it does not share a package
+      with org.mozilla.javascript.tools.shell.
+    -->
     <dependency>
-      <groupId>rhino</groupId><artifactId>js</artifactId><version>1.7R2</version>
+      <groupId>org.mozilla</groupId><artifactId>rhino</artifactId><version>1.9.2</version>
+    </dependency>
+    <!-- The runtime jar excludes the shell. ToolErrorReporter lives here. -->
+    <dependency>
+      <groupId>org.mozilla</groupId><artifactId>rhino-tools</artifactId><version>1.9.2</version>
     </dependency>
 
     <!-- ── Syndication ── -->
+    <!--
+      Rome 2.1.0 replaces rome 0.9 and rome-fetcher. The fetcher is what
+      pulled commons-httpclient 3.0.1 back onto the compile classpath.
+      LatestNewsModel fetches the feed with HttpClient 5.
+    -->
     <dependency>
-      <groupId>rome</groupId><artifactId>rome</artifactId><version>0.9</version>
-    </dependency>
-    <dependency>
-      <!-- rome-fetcher 0.9 not on Central; using 1.0 (compatible API) -->
-      <groupId>rome</groupId><artifactId>rome-fetcher</artifactId><version>1.0</version>
+      <groupId>com.rometools</groupId><artifactId>rome</artifactId><version>2.1.0</version>
     </dependency>
 
     <!-- ── UI / Look-and-Feel ── -->
