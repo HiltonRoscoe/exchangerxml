@@ -78,8 +78,9 @@ public class ConfigurationProperties extends Properties {
 
 	private static final String XSLT_PROCESSOR		= "xslt-processor";
 	public static final String XSLT_PROCESSOR_XALAN			= "org.apache.xalan.processor.TransformerFactoryImpl";
-	public static final String XSLT_PROCESSOR_SAXON_XSLT1	= "com.icl.saxon.TransformerFactoryImpl";
+	public static final String XSLT_PROCESSOR_SAXON_XSLT1	= "net.sf.saxon.TransformerFactoryImpl";
 	public static final String XSLT_PROCESSOR_SAXON_XSLT2	= "net.sf.saxon.TransformerFactoryImpl";
+	private static final String XSLT_PROCESSOR_SAXON6		= "com.icl.saxon.TransformerFactoryImpl";
 
 	private static final String MAXIMUM_HEAP_SIZE	= "maximum-heap-size";
 	private static final String INITIAL_HEAP_SIZE	= "initial-heap-size";
@@ -789,7 +790,11 @@ public class ConfigurationProperties extends Properties {
 	 * @return the XSLT Processor property.
 	 */
 	public String getXSLTProcessor() {
-		return getText( XSLT_PROCESSOR, XSLT_PROCESSOR_SAXON_XSLT1);
+		String processor = getText( XSLT_PROCESSOR, XSLT_PROCESSOR_SAXON_XSLT2);
+		if ( XSLT_PROCESSOR_SAXON6.equals( processor)) {
+			return XSLT_PROCESSOR_SAXON_XSLT2;
+		}
+		return processor;
 	}
 
 	/**

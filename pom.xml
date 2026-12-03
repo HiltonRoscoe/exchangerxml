@@ -325,16 +325,19 @@
 
     <!-- ── XSLT / Saxon ── -->
     <!--
-      saxon.jar contains the old com.icl.saxon 6.x API which is NOT on Maven Central.
-      Kept as system scope until the Saxon 6.x API usage is migrated.
+      Saxon-HE 13.1 replaces Saxon-HE 9.9.1-8 and the system-scope Saxon 6.5.4
+      jar. xmlresolver is the catalog resolver Saxon 13 requires. XSLT 1.0
+      stylesheets run on this factory; com.icl.saxon is gone.
     -->
     <dependency>
-      <groupId>com.vendor</groupId><artifactId>saxon</artifactId><version>local</version>
-      <scope>system</scope><systemPath>${lib}/saxon.jar</systemPath>
+      <groupId>net.sf.saxon</groupId><artifactId>Saxon-HE</artifactId><version>13.1</version>
     </dependency>
-    <!-- Saxon 9 HE -->
     <dependency>
-      <groupId>net.sf.saxon</groupId><artifactId>Saxon-HE</artifactId><version>9.9.1-8</version>
+      <groupId>org.xmlresolver</groupId><artifactId>xmlresolver</artifactId><version>6.1.0</version>
+    </dependency>
+    <dependency>
+      <groupId>org.xmlresolver</groupId><artifactId>xmlresolver</artifactId><version>6.1.0</version>
+      <classifier>data</classifier>
     </dependency>
 
     <!-- ── Schema validation ── -->
@@ -455,7 +458,7 @@
     <!--
       XMLBeans 5.4.1 replaces xmlbeans:xbean 2.2.0 and xmlbeans:xbean_xpath 2.2.0.
       XPath types live in the main jar. Saxon-HE 12 is provided-scope inside
-      XMLBeans and is not used here; this project keeps Saxon-HE 9.9.
+      XMLBeans and is not used here; this project uses Saxon-HE 13.1.
       Locale's static initializer references org.apache.logging.log4j.Logger,
       so log4j-api has to be on the classpath. This is the API jar only:
       log4j-core is not added, and the log4j 1.x exclusion on commons-logging stays.

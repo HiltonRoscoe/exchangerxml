@@ -97,10 +97,7 @@ public abstract class DebugController {
 
 	public XSLTDebugger createDebugger( String processor) {
 	 
-		if (processor.equalsIgnoreCase( SAXON1_PROCESSOR)) {
-			_debugger = new Saxon1Debugger( _stylesheetBreakpoints, _inputBreakpoints);
-		}
-		else if (processor.equalsIgnoreCase( SAXON2_PROCESSOR)) {
+		if (processor.equalsIgnoreCase( SAXON1_PROCESSOR) || processor.equalsIgnoreCase( SAXON2_PROCESSOR)) {
 			_debugger = new Saxon2Debugger( _stylesheetBreakpoints, _inputBreakpoints);
 		}
 		else if (processor.equalsIgnoreCase( XALAN_PROCESSOR)) {

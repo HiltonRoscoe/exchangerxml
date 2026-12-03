@@ -52,7 +52,6 @@ import com.cladonia.xngreditor.grammar.GrammarSelectionDialog;
 import com.cladonia.xngreditor.grammar.NamespaceProperties;
 import com.cladonia.xngreditor.grammar.TagCompletionProperties;
 import com.cladonia.xngreditor.properties.ConfigurationProperties;
-import com.icl.saxon.Version;
 import com.l2fprod.common.swing.JDirectoryChooser;
 
 /**
@@ -1857,14 +1856,11 @@ public class FileUtilities {
 		if ( processor.equals( ConfigurationProperties.XSLT_PROCESSOR_XALAN)) {
 //			(new org.apache.xalan.xslt.EnvironmentCheck()).checkEnvironment ( new PrintWriter( System.out)); 
 			return org.apache.xalan.Version.getVersion();
-		} else if ( processor.equals( ConfigurationProperties.XSLT_PROCESSOR_SAXON_XSLT1)) {
-			return com.icl.saxon.Version.getProductName();
-		} else if ( processor.equals( ConfigurationProperties.XSLT_PROCESSOR_SAXON_XSLT2)) {
+		} else if ( processor.equals( ConfigurationProperties.XSLT_PROCESSOR_SAXON_XSLT1)
+				|| processor.equals( ConfigurationProperties.XSLT_PROCESSOR_SAXON_XSLT2)) {
 			
 			String processorVersion = net.sf.saxon.Version.getProductTitle();
-			
-			String name1 = Version.getProductName() + ": "+Version.getVersion();
-				
+
 			try {
 				Class versionClass = ((ExchangerEditor)editor).getClassLoader().loadClass("net.sf.saxon.Version");
 				Method versionProductVersionMethod = versionClass.getMethod("getProductVersion", null);

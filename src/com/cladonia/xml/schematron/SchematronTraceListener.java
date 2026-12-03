@@ -18,8 +18,8 @@ import net.sf.saxon.s9api.XdmNode;
 import net.sf.saxon.tree.tiny.TinyNodeImpl;
 import net.sf.saxon.tree.tiny.TinyTextImpl;
 import net.sf.saxon.tree.tiny.TinyTree;
-import net.sf.saxon.trace.InstructionInfo;
 import net.sf.saxon.lib.TraceListener;
+import net.sf.saxon.trace.Traceable;
 import net.sf.saxon.type.Type;
 import net.sf.saxon.type.TypeHierarchy;
 
@@ -70,12 +70,12 @@ public class SchematronTraceListener implements TraceListener {
 	}
 
 	@Override
-	public void enter(InstructionInfo arg0, XPathContext arg1) {
+	public void enter(Traceable arg0, java.util.Map<String, Object> properties, XPathContext arg1) {
 		
 	}
 
 	@Override
-	public void leave(InstructionInfo arg0) {
+	public void leave(Traceable arg0) {
 		
 		
 		/*String str = messageOutputStream.toString("UTF-8");

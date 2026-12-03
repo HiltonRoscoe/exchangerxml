@@ -40,8 +40,7 @@ public abstract class XSLTDebugger implements Runnable {
 	
 	TreeMap _localTreeMap = new TreeMap();
 	TreeMap _globalTreeMap = new TreeMap();
-	Saxon1TraceListener _saxon1TraceListener = null;
-	String _XSLTProcessor = "saxon1";
+	String _XSLTProcessor = "saxon2";
 	String _inputFilename = null;
 	String _stylesheetFilename = null;
 	String _outputFilename = null;

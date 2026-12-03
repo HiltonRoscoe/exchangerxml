@@ -41,6 +41,7 @@ import net.sf.saxon.lib.FeatureKeys;
 import net.sf.saxon.PreparedStylesheet;
 import net.sf.saxon.expr.instruct.Bindery;
 import net.sf.saxon.expr.instruct.Debugger;
+import net.sf.saxon.expr.LocalBinding;
 import net.sf.saxon.expr.instruct.SlotManager;
 import net.sf.saxon.expr.StackFrame;
 import net.sf.saxon.om.StructuredQName;
@@ -132,23 +133,9 @@ public class Saxon2Debugger extends XSLTDebugger implements Debugger
 		
 		if (_messageOutputStream != null)
 		{
-		  me = new MessageEmitter();
-		  //tcurley 07-05-08 changed for saxon9
-		  try {
-			me.setWriter(new PrintWriter(_messageOutputStream));
-		} catch (XPathException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
-
-	        try
-              {
-
-		    me.setOutputStream(_messageOutputStream);
-              }
-              catch (Exception ex) {}
-
-			((net.sf.saxon.jaxp.TransformerImpl)t).getUnderlyingController().setMessageEmitter(me);
+			PrintWriter writer = new PrintWriter(_messageOutputStream, true);
+			((net.sf.saxon.jaxp.TransformerImpl)t).getUnderlyingController().setMessageHandler(
+					message -> writer.println(message.getStringValue()));
 		}
 		
 		//((Controller)t).setLineNumbering(true);
@@ -264,7 +251,7 @@ public Vector getLocalVariables()
 	
 		  		//tcurley 07-05-08 changed for saxon9
 	   		  //XSLVariableDeclaration vd = ssi._styleElement.bindVariable(((Integer)value).intValue());
-		  		SourceBinding vd = ssi._styleElement.bindVariable(structQNameValue);
+		  		SourceBinding vd = ssi._styleElement.bindVariable(structQNameValue, structQNameValue);
 		  	    //String name = vd.getVariableName();
 		  		String name = vd.getVariableQName().getDisplayName();
 	
@@ -355,7 +342,7 @@ public Vector getLocalVariables()
 	
 		  		//tcurley 07-05-08 changed for saxon9
 	   		  //XSLVariableDeclaration vd = ssi._styleElement.bindVariable(((Integer)value).intValue());
-		  		SourceBinding vd = ssi._styleElement.bindVariable(structQNameValue);
+		  		SourceBinding vd = ssi._styleElement.bindVariable(structQNameValue, structQNameValue);
 		  	    //String name = vd.getVariableName();
 		  		String name = vd.getVariableQName().getDisplayName();
 	
@@ -624,23 +611,6 @@ public void cleanUp() {
 		((net.sf.saxon.jaxp.TransformerImpl)t).getUnderlyingController().clearDocumentPool();
 	}
 	
-	if(me != null) {
-		
-		try
-		{
-			me.setWriter( null);
-
-		
-			me.setOutputStream( null);
-		}		
-		catch (XPathException ex) {
-			
-		}
-		catch (Exception ex) {
-			
-		}
-	}
-	
 	me = null;
 	t = null;
 }
@@ -666,10 +636,10 @@ class MySlotManager extends SlotManager
     
   }*/
   
-  public int allocateSlotNumber(StructuredQName fingerprint)  
+  public int allocateSlotNumber(StructuredQName fingerprint, LocalBinding binding)  
   { 
   
-    int slotNumber = super.allocateSlotNumber(fingerprint);
+    int slotNumber = super.allocateSlotNumber(fingerprint, binding);
     //System.out.println("slot: " + slotNumber + "    fingerprint: " + fingerprint);
   
     hm.put(new Integer(slotNumber) , fingerprint );
