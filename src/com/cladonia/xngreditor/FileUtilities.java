@@ -32,7 +32,7 @@ import org.dom4j.Namespace;
 import org.dom4j.QName;
 import org.dom4j.tree.DefaultDocumentType;
 import org.dom4j.tree.DefaultNamespace;
-import org.exolab.castor.xml.schema.SchemaException;
+import com.cladonia.schema.xsd.SchemaException;
 import org.xml.sax.SAXException;
 import org.xml.sax.SAXParseException;
 

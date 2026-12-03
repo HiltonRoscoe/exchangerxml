@@ -8,7 +8,7 @@
  */
 package com.cladonia.schema;
 
-import org.exolab.castor.xml.schema.AnyType;
+import com.cladonia.schema.xsd.AnyType;
 
 /**
  * The any schema type.

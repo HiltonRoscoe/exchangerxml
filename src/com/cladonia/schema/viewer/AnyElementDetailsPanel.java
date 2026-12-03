@@ -21,7 +21,7 @@ import javax.swing.JScrollPane;
 
 import org.bounce.FormLayout;
 import org.bounce.LinkButton;
-import org.exolab.castor.xml.schema.Schema;
+import com.cladonia.schema.xsd.Schema;
 
 import com.cladonia.schema.AnySchemaElement;
 import com.cladonia.xngreditor.URLUtilities;

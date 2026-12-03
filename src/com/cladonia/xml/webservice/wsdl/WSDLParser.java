@@ -43,13 +43,13 @@ import javax.xml.namespace.QName;
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
 
-import org.exolab.castor.xml.schema.XMLType;
-import org.exolab.castor.xml.schema.ComplexType;
-import org.exolab.castor.xml.schema.Schema;
-import org.exolab.castor.xml.schema.ElementDecl;
-import org.exolab.castor.xml.schema.Group;
-import org.exolab.castor.xml.schema.Particle;
-import org.exolab.castor.xml.schema.Structure;
+import com.cladonia.schema.xsd.XMLType;
+import com.cladonia.schema.xsd.ComplexType;
+import com.cladonia.schema.xsd.Schema;
+import com.cladonia.schema.xsd.ElementDecl;
+import com.cladonia.schema.xsd.Group;
+import com.cladonia.schema.xsd.Particle;
+import com.cladonia.schema.xsd.Structure;
 
 import com.cladonia.xml.webservice.soap.SOAPClient;
 

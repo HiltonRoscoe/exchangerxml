@@ -15,8 +15,8 @@ import java.io.IOException;
 import java.io.StringWriter;
 
 
-import org.exolab.castor.xml.schema.Schema;
-import org.exolab.castor.xml.schema.reader.SchemaReader;
+import com.cladonia.schema.xsd.Schema;
+import com.cladonia.schema.xsd.reader.SchemaReader;
 
 import org.xml.sax.InputSource;
 import org.xml.sax.ErrorHandler;

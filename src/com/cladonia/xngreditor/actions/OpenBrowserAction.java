@@ -8,15 +8,16 @@
  */
 package com.cladonia.xngreditor.actions;
 
+import java.awt.Desktop;
 import java.awt.event.ActionEvent;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.net.URI;
 import java.net.URL;
 
 import javax.swing.AbstractAction;
 
-import org.bounce.util.BrowserLauncher;
 import org.dom4j.Element;
 import org.dom4j.Node;
 import org.dom4j.tree.FlyweightProcessingInstruction;
@@ -112,7 +113,7 @@ public class OpenBrowserAction extends AbstractAction {
 			            url = XngrURLUtilities.getURLFromFile(temp);
 			            URL newUrl = new URL( url.getProtocol(), "localhost", url.getFile());
 			            
-			            BrowserLauncher.openURL( URLUtilities.encodeURL( newUrl.toString()));
+			            Desktop.getDesktop().browse( URI.create( URLUtilities.encodeURL( newUrl.toString())));
 			        } catch ( Exception x) {
 			            x.printStackTrace();
 			        }
@@ -166,7 +167,7 @@ public class OpenBrowserAction extends AbstractAction {
 
 			URL newUrl = new URL( url.getProtocol(), "localhost", url.getFile());
 
-			BrowserLauncher.openURL( URLUtilities.encodeURL( newUrl.toString()));
+			Desktop.getDesktop().browse( URI.create( URLUtilities.encodeURL( newUrl.toString())));
 		} catch ( IOException e) {
 			e.printStackTrace();
 		}

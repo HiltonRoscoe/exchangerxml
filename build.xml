@@ -100,7 +100,6 @@
 	        <pathelement location="${lib.dir}/xml-apis.jar"/>
 	        <pathelement location="${lib.dir}/jaxp.jar"/>
 	        <pathelement location="${lib.dir}/bounce.jar"/>
-	        <pathelement location="${lib.dir}/castor.jar"/>
 	        <pathelement location="${lib.dir}/dom4j.jar"/>
 	      	<pathelement location="${lib.dir}/jaxen-1.1.1.jar"/>
 	        <pathelement location="${lib.dir}/MDateSelector.jar"/>
@@ -139,7 +138,6 @@
 	        <pathelement location="${lib.dir}/jh.jar"/>
 	        <pathelement location="${lib.dir}/jing.jar"/>
 	        <pathelement location="${lib.dir}/trang.jar"/>
-	        <pathelement location="${lib.dir}/bsf.jar"/>
 	        <pathelement location="${lib.dir}/resolver.jar"/>
 	        <pathelement location="${lib.dir}/xalan.jar"/>
 	        <pathelement location="${lib.dir}/saxon-he.jar"/>
@@ -159,7 +157,6 @@
 	        <pathelement location="${lib.dir}/httpcore5.jar"/>
 	        <pathelement location="${lib.dir}/httpcore5-h2.jar"/>
 	        <pathelement location="${lib.dir}/slf4j-api.jar"/>
-	        <pathelement location="${lib.dir}/jakarta-slide-webdav.jar"/>
 	        <pathelement location="${lib.dir}/nekohtml.jar"/>
 	        <pathelement location="${lib.dir}/poi.jar"/>
 	        <pathelement location="${lib.dir}/commons-collections4.jar"/>
@@ -168,7 +165,6 @@
 	        <pathelement location="${lib.dir}/SparseBitSet.jar"/>
 	        <pathelement location="${lib.dir}/xbean.jar"/>
 	        <pathelement location="${lib.dir}/log4j-api.jar"/>
-	        <pathelement location="${lib.dir}/jdic.jar"/>
 	        <pathelement location="${lib.dir}/JbcGrid.jar"/>
 	        <pathelement location="${lib.dir}/JbcBeansEvaluation.jar"/>
 	        <pathelement location="${lib.dir}/looks-1.3rc.jar"/>
@@ -188,7 +184,6 @@
 	        <pathelement location="${lib.dir}/xml-apis.jar"/>
 	        <pathelement location="${lib.dir}/jaxp.jar"/>
 	        <pathelement location="${lib.dir}/bounce.jar"/>
-	        <pathelement location="${lib.dir}/castor.jar"/>
 	        <pathelement location="${lib.dir}/dom4j.jar"/>
 	      	<pathelement location="${lib.dir}/jaxen-1.1.1.jar"/>
 	        <pathelement location="${lib.dir}/MDateSelector.jar"/>
@@ -227,7 +222,6 @@
 	        <pathelement location="${lib.dir}/jh.jar"/>
 	        <pathelement location="${lib.dir}/jing.jar"/>
 	        <pathelement location="${lib.dir}/trang.jar"/>
-	        <pathelement location="${lib.dir}/bsf.jar"/>
 	        <pathelement location="${lib.dir}/resolver.jar"/>
 	        <pathelement location="${lib.dir}/xalan.jar"/>
 	        <pathelement location="${lib.dir}/saxon-he.jar"/>
@@ -247,7 +241,6 @@
 	        <pathelement location="${lib.dir}/httpcore5.jar"/>
 	        <pathelement location="${lib.dir}/httpcore5-h2.jar"/>
 	        <pathelement location="${lib.dir}/slf4j-api.jar"/>
-	        <pathelement location="${lib.dir}/jakarta-slide-webdav.jar"/>
 	        <pathelement location="${lib.dir}/nekohtml.jar"/>
 	        <pathelement location="${lib.dir}/poi.jar"/>
 	        <pathelement location="${lib.dir}/commons-collections4.jar"/>
@@ -256,7 +249,6 @@
 	        <pathelement location="${lib.dir}/SparseBitSet.jar"/>
 	        <pathelement location="${lib.dir}/xbean.jar"/>
 	        <pathelement location="${lib.dir}/log4j-api.jar"/>
-	        <pathelement location="${lib.dir}/jdic.jar"/>
 	        <pathelement location="${lib.dir}/JbcGrid.jar"/>
 	        <pathelement location="${lib.dir}/JbcBeansEvaluation.jar"/>
 	        <pathelement location="${lib.dir}/looks-1.3rc.jar"/>

@@ -8,7 +8,7 @@
  */
 package com.cladonia.schema;
 
-import org.exolab.castor.xml.schema.Group;
+import com.cladonia.schema.xsd.Group;
 
 /**
  * The Choice Schema Content Model.
