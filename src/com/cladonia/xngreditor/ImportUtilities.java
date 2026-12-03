@@ -431,13 +431,13 @@ public class ImportUtilities {
                 
                 for (int cCnt = firstColumn; cCnt < numCols; ++cCnt) {
                     try {
-                        HSSFCell cell = row.getCell((short) cCnt);
+                        HSSFCell cell = row.getCell(cCnt);
                         if (cell != null) {
                             switch(cell.getCellType()) {
                                 
-                                case HSSFCell.CELL_TYPE_NUMERIC://System.out.println(rCnt+":"+cCnt+ " is numeric");
+                                case NUMERIC://System.out.println(rCnt+":"+cCnt+ " is numeric");
                                     
-                                    double value = row.getCell((short) cCnt).getNumericCellValue();
+                                    double value = row.getCell(cCnt).getNumericCellValue();
                                 
                                 try {
                                     //get the long value which eliminates the decimal point
@@ -463,14 +463,14 @@ public class ImportUtilities {
                                 
                                 break;
                                 
-                                case HSSFCell.CELL_TYPE_STRING://System.out.println(rCnt+":"+cCnt+ " is string");
+                                case STRING://System.out.println(rCnt+":"+cCnt+ " is string");
                                     
                                     isBlankRow = false;
-                                separated[cCnt - firstColumn] = row.getCell((short) cCnt).getStringCellValue();
+                                separated[cCnt - firstColumn] = row.getCell(cCnt).getStringCellValue();
                                 
                                 break;
                                 
-                                case HSSFCell.CELL_TYPE_FORMULA://System.out.println(rCnt+":"+cCnt+ " is formula");
+                                case FORMULA://System.out.println(rCnt+":"+cCnt+ " is formula");
                                     
                                     isBlankRow = false;
                                 if (acceptFormula == 0) {
@@ -495,18 +495,18 @@ public class ImportUtilities {
                                 }//end if
                                 else if (acceptFormula == 1) {
                                     //accept formula
-                                    separated[cCnt - firstColumn] = row.getCell((short) cCnt)
+                                    separated[cCnt - firstColumn] = row.getCell(cCnt)
                                     .getCellFormula();
                                     
                                 }//end else
                                 else if (acceptFormula == 2) {
                                     //dont accept formula
-                                    double doubleValue = row.getCell((short) cCnt)
+                                    double doubleValue = row.getCell(cCnt)
                                     .getNumericCellValue();
                                     Double dValue = new Double(doubleValue);
                                     if (dValue.isNaN()) {
                                         //should have been a string
-                                        separated[cCnt - firstColumn] = row.getCell((short) cCnt)
+                                        separated[cCnt - firstColumn] = row.getCell(cCnt)
                                         .getStringCellValue();
                                         
                                     }//end if
@@ -544,20 +544,20 @@ public class ImportUtilities {
                                 
                                 break;
                                 
-                                case HSSFCell.CELL_TYPE_ERROR://System.out.println(rCnt+":"+cCnt+ " is error");
+                                case ERROR://System.out.println(rCnt+":"+cCnt+ " is error");
                                     
                                     separated[cCnt - firstColumn] = "";
                                 
                                 break;
-                                case HSSFCell.CELL_TYPE_BOOLEAN://System.out.println(rCnt+":"+cCnt+ " is boolean");
+                                case BOOLEAN://System.out.println(rCnt+":"+cCnt+ " is boolean");
                                     
                                     isBlankRow = false;
-                                boolean booleanValue = row.getCell((short) cCnt)
+                                boolean booleanValue = row.getCell(cCnt)
                                 .getBooleanCellValue();
                                 separated[cCnt - firstColumn] = String.valueOf(booleanValue);
                                 
                                 break;
-                                case HSSFCell.CELL_TYPE_BLANK://System.out.println(rCnt+":"+cCnt+ " is blank");
+                                case BLANK://System.out.println(rCnt+":"+cCnt+ " is blank");
                                     
                                     separated[cCnt - firstColumn] = "";
                                 
