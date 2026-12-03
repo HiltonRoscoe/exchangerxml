@@ -21,7 +21,7 @@ Class-Path: ./help/outliner/help.zip ./lib/activation.jar
   ./lib/nekohtml.jar ./lib/poi.jar ./lib/resolver.jar
   ./lib/rome-0.9.jar ./lib/rome-fetcher-0.9.jar ./lib/saxon.jar
   ./lib/saxon9he.jar ./lib/trang.jar ./lib/wsdl4j.jar ./lib/xalan.jar
-  ./lib/xbean.jar ./lib/xbean_xpath.jar ./lib/xercesImpl.jar
+  ./lib/xbean.jar ./lib/log4j-api.jar ./lib/xercesImpl.jar
   ./lib/xml-apis.jar ./lib/xmlsec.jar ./lib/jaxen-1.1.1.jar
   ./lib/serializer.jar ./lib/isorelax.jar
 Implementation-Version: 1.3
