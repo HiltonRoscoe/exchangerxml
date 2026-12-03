@@ -157,6 +157,10 @@
 	        <pathelement location="${lib.dir}/jakarta-slide-webdav.jar"/>
 	        <pathelement location="${lib.dir}/nekohtml.jar"/>
 	        <pathelement location="${lib.dir}/poi.jar"/>
+	        <pathelement location="${lib.dir}/commons-collections4.jar"/>
+	        <pathelement location="${lib.dir}/commons-math3.jar"/>
+	        <pathelement location="${lib.dir}/commons-codec.jar"/>
+	        <pathelement location="${lib.dir}/SparseBitSet.jar"/>
 	        <pathelement location="${lib.dir}/xbean.jar"/>
 	        <pathelement location="${lib.dir}/log4j-api.jar"/>
 	        <pathelement location="${lib.dir}/jdic.jar"/>
@@ -236,6 +240,10 @@
 	        <pathelement location="${lib.dir}/jakarta-slide-webdav.jar"/>
 	        <pathelement location="${lib.dir}/nekohtml.jar"/>
 	        <pathelement location="${lib.dir}/poi.jar"/>
+	        <pathelement location="${lib.dir}/commons-collections4.jar"/>
+	        <pathelement location="${lib.dir}/commons-math3.jar"/>
+	        <pathelement location="${lib.dir}/commons-codec.jar"/>
+	        <pathelement location="${lib.dir}/SparseBitSet.jar"/>
 	        <pathelement location="${lib.dir}/xbean.jar"/>
 	        <pathelement location="${lib.dir}/log4j-api.jar"/>
 	        <pathelement location="${lib.dir}/jdic.jar"/>
