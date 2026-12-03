@@ -467,11 +467,19 @@
     <dependency>
       <groupId>poi</groupId><artifactId>poi</artifactId><version>2.5.1</version>
     </dependency>
+    <!--
+      XMLBeans 5.4.1 replaces xmlbeans:xbean 2.2.0 and xmlbeans:xbean_xpath 2.2.0.
+      XPath types live in the main jar. Saxon-HE 12 is provided-scope inside
+      XMLBeans and is not used here; this project keeps Saxon-HE 9.9.
+      Locale's static initializer references org.apache.logging.log4j.Logger,
+      so log4j-api has to be on the classpath. This is the API jar only:
+      log4j-core is not added, and the log4j 1.x exclusion on commons-logging stays.
+    -->
     <dependency>
-      <groupId>xmlbeans</groupId><artifactId>xbean</artifactId><version>2.2.0</version>
+      <groupId>org.apache.xmlbeans</groupId><artifactId>xmlbeans</artifactId><version>5.4.1</version>
     </dependency>
     <dependency>
-      <groupId>xmlbeans</groupId><artifactId>xbean_xpath</artifactId><version>2.2.0</version>
+      <groupId>org.apache.logging.log4j</groupId><artifactId>log4j-api</artifactId><version>2.26.1</version>
     </dependency>
 
     <!-- ── Scripting ── -->
