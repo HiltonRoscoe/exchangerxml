@@ -8,7 +8,7 @@ public class SchematronMessageEmitter extends MessageEmitter implements Receiver
 
 	public void endDocument() throws XPathException {
         try {
-            writer.write('\n');
+            writer.write("\n");
         } catch (java.io.IOException err) {
             throw new XPathException(err);
         }

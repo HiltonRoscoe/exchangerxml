@@ -27,8 +27,6 @@ import javax.swing.border.TitledBorder;
 import javax.swing.JLabel;
 
 import com.cladonia.xngreditor.scenario.ScenarioProperties;
-import com.icl.saxon.Version;
-
 import org.bounce.FormLayout;
 
 /**

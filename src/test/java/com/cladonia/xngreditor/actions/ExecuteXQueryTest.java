@@ -102,7 +102,7 @@ class ExecuteXQueryTest {
 
         SAXSource inputSource = new SAXSource(new InputSource(xmlUrl.openStream()));
         inputSource.setSystemId(xmlUrl.toString());
-        dqc.setContextItem(sqc.buildDocument(inputSource).getRootNode());
+        dqc.setContextItem(config.buildDocumentTree(inputSource).getRootNode());
 
         ByteArrayOutputStream baos = new ByteArrayOutputStream();
         StreamResult result = new StreamResult(baos);
