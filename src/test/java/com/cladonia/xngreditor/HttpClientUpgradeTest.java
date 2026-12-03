@@ -32,10 +32,14 @@ class HttpClientUpgradeTest {
 	@Test
 	@DisplayName("junit 3.8.1 is not on the classpath")
 	void junit381IsGone() throws Exception {
-		Class<?> testCase = Class.forName("junit.framework.TestCase");
-		String location = testCase.getProtectionDomain().getCodeSource().getLocation().toString();
-		assertFalse(location.contains("3.8.1"), location);
-		assertFalse(location.contains("commons-httpclient"), location);
+		try {
+			Class<?> testCase = Class.forName("junit.framework.TestCase");
+			String location = testCase.getProtectionDomain().getCodeSource().getLocation().toString();
+			assertFalse(location.contains("3.8.1"), location);
+			assertFalse(location.contains("commons-httpclient"), location);
+		} catch (ClassNotFoundException gone) {
+			// Commons CLI 1.11 no longer pulls commons-lang 1.0, so JUnit 3.7 left with 3.8.1.
+		}
 	}
 
 	@Test
