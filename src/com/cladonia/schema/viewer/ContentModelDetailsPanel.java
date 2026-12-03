@@ -15,7 +15,7 @@ import java.awt.event.ActionListener;
 import javax.swing.JLabel;
 
 import org.bounce.LinkButton;
-import org.exolab.castor.xml.schema.Schema;
+import com.cladonia.schema.xsd.Schema;
 
 import com.cladonia.schema.SchemaModel;
 import com.cladonia.xngreditor.URLUtilities;

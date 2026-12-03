@@ -11,13 +11,13 @@ package com.cladonia.schema;
 import java.util.Enumeration;
 import java.util.Vector;
 
-import org.exolab.castor.xml.schema.ElementDecl;
-import org.exolab.castor.xml.schema.Group;
-import org.exolab.castor.xml.schema.ModelGroup;
-import org.exolab.castor.xml.schema.Order;
-import org.exolab.castor.xml.schema.Schema;
-import org.exolab.castor.xml.schema.Structure;
-import org.exolab.castor.xml.schema.Wildcard;
+import com.cladonia.schema.xsd.ElementDecl;
+import com.cladonia.schema.xsd.Group;
+import com.cladonia.schema.xsd.ModelGroup;
+import com.cladonia.schema.xsd.Order;
+import com.cladonia.schema.xsd.Schema;
+import com.cladonia.schema.xsd.Structure;
+import com.cladonia.schema.xsd.Wildcard;
 
 /**
  * The default node for a schema element.

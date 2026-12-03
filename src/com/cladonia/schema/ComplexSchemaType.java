@@ -12,19 +12,19 @@ import java.util.Enumeration;
 import java.util.Hashtable;
 import java.util.Vector;
 
-import org.exolab.castor.xml.schema.AnyType;
-import org.exolab.castor.xml.schema.AttributeDecl;
-import org.exolab.castor.xml.schema.BlockList;
-import org.exolab.castor.xml.schema.ComplexType;
-import org.exolab.castor.xml.schema.ContentType;
-import org.exolab.castor.xml.schema.FinalList;
-import org.exolab.castor.xml.schema.Group;
-import org.exolab.castor.xml.schema.ModelGroup;
-import org.exolab.castor.xml.schema.Order;
-import org.exolab.castor.xml.schema.SimpleType;
-import org.exolab.castor.xml.schema.Structure;
-import org.exolab.castor.xml.schema.Wildcard;
-import org.exolab.castor.xml.schema.XMLType;
+import com.cladonia.schema.xsd.AnyType;
+import com.cladonia.schema.xsd.AttributeDecl;
+import com.cladonia.schema.xsd.BlockList;
+import com.cladonia.schema.xsd.ComplexType;
+import com.cladonia.schema.xsd.ContentType;
+import com.cladonia.schema.xsd.FinalList;
+import com.cladonia.schema.xsd.Group;
+import com.cladonia.schema.xsd.ModelGroup;
+import com.cladonia.schema.xsd.Order;
+import com.cladonia.schema.xsd.SimpleType;
+import com.cladonia.schema.xsd.Structure;
+import com.cladonia.schema.xsd.Wildcard;
+import com.cladonia.schema.xsd.XMLType;
 
 /**
  * The schema element.

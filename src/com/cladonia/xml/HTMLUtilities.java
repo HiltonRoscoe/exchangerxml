@@ -12,9 +12,7 @@ import java.io.UnsupportedEncodingException;
 import java.io.IOException;
 import java.io.ByteArrayInputStream;
 
-import org.cyberneko.html.HTMLConfiguration;
-
-import org.apache.xerces.parsers.SAXParser;
+import org.htmlunit.cyberneko.parsers.SAXParser;
 import org.xml.sax.SAXNotRecognizedException;
 import org.xml.sax.SAXNotSupportedException;
 
@@ -69,11 +67,11 @@ public class HTMLUtilities {
 		DocumentException
 	{
 		
-		//	set the paser to use Neko HTML configuration
-		SAXParser parser = new SAXParser(new HTMLConfiguration());
-		
-		parser.setFeature(NOTIFY_CHAR_REFS, true);
-		parser.setFeature(NOTIFY_HTML_BUILTIN_REFS, true);
+		SAXParser parser = new SAXParser();
+
+		// CyberNeko 4 no longer recognizes the Xerces notify-char-refs feature
+		// or the old notify-builtin-refs feature. Lower-casing and the default
+		// encoding are unchanged.
 		parser.setFeature(IGNORE_SPECIFIED_CHARSET, true);
 		
 		// set the parser to use lower case

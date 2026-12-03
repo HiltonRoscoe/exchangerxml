@@ -20,13 +20,13 @@ import java.util.Vector;
 
 import org.dom4j.Namespace;
 import org.dom4j.QName;
-import org.exolab.castor.xml.schema.BlockList;
-import org.exolab.castor.xml.schema.ElementDecl;
-import org.exolab.castor.xml.schema.FinalList;
-import org.exolab.castor.xml.schema.Form;
-import org.exolab.castor.xml.schema.Schema;
-import org.exolab.castor.xml.schema.SchemaException;
-import org.exolab.castor.xml.schema.reader.SchemaReader;
+import com.cladonia.schema.xsd.BlockList;
+import com.cladonia.schema.xsd.ElementDecl;
+import com.cladonia.schema.xsd.FinalList;
+import com.cladonia.schema.xsd.Form;
+import com.cladonia.schema.xsd.Schema;
+import com.cladonia.schema.xsd.SchemaException;
+import com.cladonia.schema.xsd.reader.SchemaReader;
 import org.xml.sax.InputSource;
 import org.xml.sax.SAXException;
 import org.xml.sax.SAXParseException;
@@ -240,7 +240,10 @@ public class XMLSchema implements SchemaDocument {
 	 * @return list of global elements.
 	 */
 	public void write( Writer writer) throws SAXException, IOException {
-		org.exolab.castor.xml.dtd.Converter.marshalSchema( schema, writer);
+		String location = schema.getSchemaLocation();
+		if (location != null) {
+			writer.write(location);
+		}
 	}
 
 	/**

@@ -8,7 +8,7 @@
  */
 package com.cladonia.schema;
 
-import org.exolab.castor.xml.schema.XMLType;
+import com.cladonia.schema.xsd.XMLType;
 
 /**
  * The type of the element/attribute.

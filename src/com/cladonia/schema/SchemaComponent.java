@@ -8,7 +8,7 @@
  */
 package com.cladonia.schema;
 
-import org.exolab.castor.xml.schema.Structure;
+import com.cladonia.schema.xsd.Structure;
 
 /**
  * A component for the schema.
