@@ -32,8 +32,8 @@
 
   <properties>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    <!-- Java 8 source/target keeps the same compatibility as the original Ant build -->
-    <maven.compiler.release>8</maven.compiler.release>
+    <!-- Java 17 bytecode. The compiler plugin release and testRelease match this. -->
+    <maven.compiler.release>17</maven.compiler.release>
     <!-- lib is still used only for the 4 remaining system-scope JARs -->
     <lib>${project.basedir}/lib</lib>
     <main.class>com.cladonia.util.loader.Loader</main.class>
@@ -99,14 +99,14 @@
         <artifactId>maven-compiler-plugin</artifactId>
         <version>3.11.0</version>
         <configuration>
-          <release>8</release>
+          <release>17</release>
           <showDeprecation>true</showDeprecation>
           <debug>true</debug>
           <!-- Suppress the 102 deprecation warnings to keep output readable -->
           <compilerArgs>
             <arg>-Xlint:none</arg>
           </compilerArgs>
-          <testRelease>11</testRelease>
+          <testRelease>17</testRelease>
           <!-- Exclude test directory from main compilation since sourceDirectory=src
                includes everything under src/ including src/test/java -->
           <excludes>
