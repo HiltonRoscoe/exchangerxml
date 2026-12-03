@@ -20,11 +20,11 @@ import com.thaiopensource.xml.util.EncodingMap;
 public class ConverterOutputDirectory implements OutputDirectory {
 	private static final String LINE_SEPARATOR = System.getProperty("line.separator");
 	private static final String ENCODING = "UTF-8";
-	private static final int LINE_LENGTH = 120;
-	private static final int INDENT = 4;
 
 	private OutputStream stream = null;
 	private String encoding = null;
+	private int lineLength = 120;
+	private int indent = 4;
 
 	public ConverterOutputDirectory( OutputStream stream, String encoding) {
 		this.stream = stream;
@@ -61,12 +61,18 @@ public class ConverterOutputDirectory implements OutputDirectory {
 	}
 
 	public int getLineLength() {
-		return LINE_LENGTH;
+		return lineLength;
+	}
+
+	public void setLineLength( int lineLength) {
+		this.lineLength = lineLength;
 	}
 
 	public int getIndent() {
-		return INDENT;
+		return indent;
 	}
 
-	public void setIndent( int indent) {}
+	public void setIndent( int indent) {
+		this.indent = indent;
+	}
 }

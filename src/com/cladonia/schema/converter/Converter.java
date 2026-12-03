@@ -33,6 +33,7 @@ import com.thaiopensource.relaxng.output.rnc.RncOutputFormat;
 import com.thaiopensource.relaxng.output.rng.RngOutputFormat;
 import com.thaiopensource.relaxng.output.xsd.XsdOutputFormat;
 import com.thaiopensource.relaxng.translate.util.InvalidParamsException;
+import com.thaiopensource.resolver.BasicResolver;
 
 /**
  * Convert DTD or relax ng to Schema.
@@ -82,7 +83,7 @@ public class Converter {
 			InputFormat inputFormat 	= getInputFormat( inputType);
 			OutputFormat outputFormat	= getOutputFormat( outputType);
 
-			SchemaCollection schemaCollection = inputFormat.load( inputURL.toString(), new String[0], getExtension( outputType), handler);
+			SchemaCollection schemaCollection = inputFormat.load( inputURL.toString(), new String[0], getExtension( outputType), handler, BasicResolver.getInstance());
 			
 		
 			OutputDirectory od = new LocalOutputDirectory( schemaCollection.getMainUri(), outputFile, getExtension( outputType), DEFAULT_OUTPUT_ENCODING, DEFAULT_LINE_LENGTH, DEFAULT_INDENT);
