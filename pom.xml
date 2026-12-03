@@ -378,13 +378,12 @@
 
     <!-- ── XML security ── -->
     <!--
-      xmlsec 1.1.0 is kept as-is: the Canonicalizer API changed incompatibly
-      in xmlsec 2.x (canonicalizeXPathNodeSet/canonicalizeSubtree now require
-      an explicit OutputStream and use Set<Node> instead of NodeList), which
-      would require substantial changes to XMLUtilities.java.
+      Santuario 4.0.4 replaces xml-security:xmlsec 1.1.0. Canonicalizer writes
+      to an OutputStream and takes a Set of nodes. The desktop jar stays
+      lib/xmlsec.jar.
     -->
     <dependency>
-      <groupId>xml-security</groupId><artifactId>xmlsec</artifactId><version>1.1.0</version>
+      <groupId>org.apache.santuario</groupId><artifactId>xmlsec</artifactId><version>4.0.4</version>
     </dependency>
 
     <!-- ── Apache Commons ── -->
