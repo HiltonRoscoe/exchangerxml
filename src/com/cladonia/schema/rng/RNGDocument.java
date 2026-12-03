@@ -20,6 +20,7 @@ import com.thaiopensource.relaxng.input.InputFormat;
 import com.thaiopensource.relaxng.input.parse.compact.CompactParseInputFormat;
 import com.thaiopensource.relaxng.input.parse.sax.SAXParseInputFormat;
 import com.thaiopensource.relaxng.translate.util.InvalidParamsException;
+import com.thaiopensource.resolver.BasicResolver;
 
 public class RNGDocument implements com.cladonia.schema.SchemaDocument {
 	private Vector elements = null;
@@ -47,7 +48,7 @@ public class RNGDocument implements com.cladonia.schema.SchemaDocument {
 		}
 		
 		try {
-			SchemaCollection schemaCollection = inputFormat.load( location.toString(), new String[0], ".rng", handler);
+			SchemaCollection schemaCollection = inputFormat.load( location.toString(), new String[0], ".rng", handler, BasicResolver.getInstance());
 
 			Iterator iter = schemaCollection.getSchemaDocumentMap().entrySet().iterator();
 			while ( iter.hasNext()) {
