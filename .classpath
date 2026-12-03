@@ -68,7 +68,6 @@
 	<classpathentry kind="lib" path="lib/xercesImpl.jar"/>
 	<classpathentry kind="lib" path="lib/xml-apis.jar"/>
 	<classpathentry kind="lib" path="lib/xmlsec.jar"/>
-	<classpathentry kind="lib" path="lib/xsltc.jar"/>
 	<classpathentry kind="lib" path="lib/isorelax.jar"/>
 	<classpathentry kind="lib" path="lib/castor.jar"/>
 	<classpathentry kind="output" path="bin"/>

@@ -475,11 +475,8 @@
 			</fileset>
 		</copy>
 		
-		<copy todir="${installFiles.dir}/jre">
-			<fileset dir="jre">
-				<exclude name=".svn"/>
-			</fileset>
-		</copy>
+		<!-- Java 6 Update 11 is not packaged. Windows installs use a
+		     Java 8 or newer runtime already on the machine. -->
 			
 	</target>
 	

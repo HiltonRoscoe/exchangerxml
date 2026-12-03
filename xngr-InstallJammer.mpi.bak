@@ -949,7 +949,6 @@ File ::315A72D8-A28B-4C60-808A-AE60CA73EAA3 -name xbean_xpath.jar -parent 84D9A3
 File ::00F69397-ECBB-45F8-803F-3CD6EEA28470 -name xercesImpl.jar -parent 84D9A377-8767-4785-9C58-7B2732BADDEF
 File ::344EA172-771A-44A5-BD50-DEE45CA91071 -name xml-apis.jar -parent 84D9A377-8767-4785-9C58-7B2732BADDEF
 File ::E15C0A1E-0C23-4F73-88DA-82625CC5F5EE -name xmlsec.jar -parent 84D9A377-8767-4785-9C58-7B2732BADDEF
-File ::AEBA600D-5FBA-4984-AF3E-9F35410B8ADA -name xsltc.jar -parent 84D9A377-8767-4785-9C58-7B2732BADDEF
 File ::38411BEA-22C9-4291-BB23-021A2DA96F44 -type dir -name {C:/Users/Thomas Curley/workspace_34/Exchanger/install/Exchanger/projects} -parent 1025250C-41F5-4E32-9B44-29FA4A5858CF
 File ::CA3417C6-B3D8-4FE2-A2DA-F93FF177ACBB -name all.projects -parent 38411BEA-22C9-4291-BB23-021A2DA96F44
 File ::31C668DE-DC6F-49D5-8BED-45860CB46689 -name new.projects -parent 38411BEA-22C9-4291-BB23-021A2DA96F44
@@ -1838,10 +1837,9 @@ File ::6D30D259-D9AA-4335-B3CD-C79BE69D79F2 -type dir -name text-base -parent 90
 File ::E1887F06-707E-408B-9B1E-FDEA3912E4DC -name xngr-lobo.jar -parent 1C5E2476-B84B-40DA-ACD5-992C219F4F5C
 FileGroup ::3B8152FF-4664-46AB-BAC8-5CF3044E9CCC -setup Install -active Yes -platforms {AIX-ppc FreeBSD-4-x86 FreeBSD-x86 HPUX-hppa Linux-x86 MacOS-X Solaris-sparc Windows TarArchive ZipArchive FreeBSD-5-x86 FreeBSD-6-x86 FreeBSD-7-x86 Linux-x86_64 Solaris-x86} -name {Windows Executable} -parent FileGroups
 File ::B6B60796-68E8-4133-ABD6-261477D0E821 -name {C:/Users/Thomas Curley/workspace_34/Exchanger/install/Exchanger/Exchanger XML Editor 3.3.exe} -parent 3B8152FF-4664-46AB-BAC8-5CF3044E9CCC
-FileGroup ::C832127C-0C05-418C-86FA-954F820B976E -setup Install -active Yes -platforms {AIX-ppc FreeBSD-4-x86 FreeBSD-x86 HPUX-hppa Linux-x86 MacOS-X Solaris-sparc Windows TarArchive ZipArchive} -name JRE -parent FileGroups
-File ::40AB2B1C-BFB6-4F15-854C-B1A9BA0BA865 -name {C:/Users/Thomas Curley/workspace_34/Exchanger/install/Exchanger/jre/jre-6u11-windows-i586-p-s.exe} -parent C832127C-0C05-418C-86FA-954F820B976E
+FileGroup ::C832127C-0C05-418C-86FA-954F820B976E -setup Install -active No -platforms {AIX-ppc FreeBSD-4-x86 FreeBSD-x86 HPUX-hppa Linux-x86 MacOS-X Solaris-sparc Windows TarArchive ZipArchive} -name JRE -parent FileGroups
 Component ::5BB4FCDD-5000-425B-B6CF-6B7BF4534C26 -setup Install -active Yes -platforms {FreeBSD-4-x86 FreeBSD-x86 HPUX-hppa Linux-x86 MacOS-X Solaris-sparc Windows FreeBSD-5-x86 FreeBSD-6-x86 FreeBSD-7-x86 Linux-x86_64 Solaris-x86} -name {Default Component} -parent Components
-Component ::8577C266-647B-42B1-BADD-59DC014AD9FF -setup Install -active Yes -platforms {AIX-ppc FreeBSD-4-x86 FreeBSD-x86 HPUX-hppa Linux-x86 MacOS-X Solaris-sparc Windows} -name JRE -parent Components
+Component ::8577C266-647B-42B1-BADD-59DC014AD9FF -setup Install -active No -platforms {AIX-ppc FreeBSD-4-x86 FreeBSD-x86 HPUX-hppa Linux-x86 MacOS-X Solaris-sparc Windows} -name JRE -parent Components
 SetupType ::070F78D7-E162-4C60-B285-B66AF3F9F754 -setup Install -active Yes -platforms {AIX-ppc FreeBSD-4-x86 FreeBSD-x86 HPUX-hppa Linux-x86 MacOS-X Solaris-sparc Windows FreeBSD-5-x86 FreeBSD-6-x86 FreeBSD-7-x86 Linux-x86_64 Solaris-x86} -name Typical -parent SetupTypes
 
 InstallComponent D190BF21-008A-46CB-BE96-81A1DC213D2E -setup Install -type pane -title {Welcome Screen} -component Welcome -active Yes -parent StandardInstall
@@ -1858,8 +1856,8 @@ Condition CD3F86D4-D8EE-46F2-84EE-84389DD6160F -active Yes -parent 38218211-F1DF
 InstallComponent CE36045A-1A9F-4464-9FC1-DABA3B8A5913 -setup Install -type action -title {Populate Components} -component PopulateComponents -active Yes -parent 38218211-F1DF-4CEB-8538-E3D445303A5E
 InstallComponent 787D8D3F-9B8F-4B68-A5C7-5AD168599E24 -setup Install -type pane -conditions EDE8D3EA-1EC0-4DDD-8872-C0FE495474D6 -title {Custom Blank Pane 2} -component CustomBlankPane2 -command insert -active Yes -parent StandardInstall
 Condition EDE8D3EA-1EC0-4DDD-8872-C0FE495474D6 -active Yes -parent 787D8D3F-9B8F-4B68-A5C7-5AD168599E24 -title {String Is Condition} -component StringIsCondition -TreeObject::id EDE8D3EA-1EC0-4DDD-8872-C0FE495474D6
-InstallComponent D4C7D5FA-4AF1-4699-B5F6-555CF22CB267 -setup Install -type action -title {Unpack Stored File} -component UnpackStoredFile -active Yes -parent 787D8D3F-9B8F-4B68-A5C7-5AD168599E24
-InstallComponent E052400A-0C39-4668-B0A4-F29C42C015AA -setup Install -type action -title {Execute External Program} -component ExecuteExternalProgram -active Yes -parent 787D8D3F-9B8F-4B68-A5C7-5AD168599E24
+InstallComponent D4C7D5FA-4AF1-4699-B5F6-555CF22CB267 -setup Install -type action -title {Unpack Stored File} -component UnpackStoredFile -active No -parent 787D8D3F-9B8F-4B68-A5C7-5AD168599E24
+InstallComponent E052400A-0C39-4668-B0A4-F29C42C015AA -setup Install -type action -title {Execute External Program} -component ExecuteExternalProgram -active No -parent 787D8D3F-9B8F-4B68-A5C7-5AD168599E24
 InstallComponent F9263BBE-B9F4-4357-9C79-B4D6939074FB -setup Install -type pane -title {Start Copying Files} -component StartCopyingFiles -active Yes -parent StandardInstall
 InstallComponent 3B355DE1-E0E3-4EA1-909E-3AF5415EDE50 -setup Install -type pane -title {Copying Files} -component CopyFiles -active Yes -parent StandardInstall
 InstallComponent CAF88588-1592-4427-9E56-32C679B576BB -setup Install -type action -title {Disable Buttons} -component ModifyWidget -active Yes -parent 3B355DE1-E0E3-4EA1-909E-3AF5415EDE50
@@ -2889,7 +2887,7 @@ C832127C-0C05-418C-86FA-954F820B976E,Destination
 <%InstallDir%>
 
 C832127C-0C05-418C-86FA-954F820B976E,FileSize
-16319896
+0
 
 C832127C-0C05-418C-86FA-954F820B976E,Name
 JRE
@@ -2976,7 +2974,7 @@ D4C7D5FA-4AF1-4699-B5F6-555CF22CB267,Conditions
 {0 conditions}
 
 D4C7D5FA-4AF1-4699-B5F6-555CF22CB267,FileID
-40AB2B1C-BFB6-4F15-854C-B1A9BA0BA865
+{}
 
 D5FB54D2-CFC6-4AB1-9D31-9E6D690164D4,CheckCondition
 {Before Action is Executed}
@@ -3057,7 +3055,7 @@ E052400A-0C39-4668-B0A4-F29C42C015AA,ExecuteAsRoot
 Yes
 
 E052400A-0C39-4668-B0A4-F29C42C015AA,ProgramCommandLine
-<%Temp%>/jre-6u11-windows-i586-p-s.exe
+{}
 
 E052400A-0C39-4668-B0A4-F29C42C015AA,WorkingDirectory
 {<%FileGroup JRE%>}
@@ -3722,7 +3720,7 @@ F1AAFD33-AA84-4604-92C2-EB7E98D9F722,Message
 <%LaunchApplicationText%>
 
 787D8D3F-9B8F-4B68-A5C7-5AD168599E24,Caption
-{Exchanger XML Editor requires the Java Runtime Environment. Clicking "Next" will install Java, when this is completed, you will be returned to this installation}
+{Exchanger XML Editor requires Java 8 or newer. This installer no longer includes a Java runtime. Install one, then continue.}
 
 787D8D3F-9B8F-4B68-A5C7-5AD168599E24,Message
 {Jave Runtime Environment Not Found}
