@@ -17,7 +17,6 @@ import java.security.cert.X509Certificate;
 import org.apache.xml.security.keys.KeyInfo;
 import org.apache.xml.security.signature.XMLSignature;
 import org.apache.xml.security.utils.Constants;
-import org.apache.xml.security.utils.XMLUtils;
 import org.apache.xpath.XPathAPI;
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
@@ -68,7 +67,7 @@ public class SignatureVerifier {
 		try{
 		
 		// using xpath to locate the signature
-		Element nscontext = XMLUtils.createDSctx(doc, "ds",Constants.SignatureSpecNS);
+		Element nscontext = createNamespaceContext(doc, "ds", Constants.SignatureSpecNS);
 		Element sigElement = (Element) XPathAPI.selectSingleNode(doc,"//ds:Signature[1]", nscontext);
 		
 		// create the main apache object using the signature element and base uri
@@ -109,6 +108,19 @@ public class SignatureVerifier {
 			e.getMessage();
 			throw new SignatureException(errMsg,e);
 		}
+	}
+
+	/**
+	 * Builds the XPath namespace context element that xmlsec 1.x exposed as
+	 * XMLUtils.createDSctx. Santuario 4 no longer ships that helper.
+	 */
+	private static Element createNamespaceContext(Document doc, String prefix, String namespace) {
+		if (prefix == null || prefix.trim().length() == 0) {
+			throw new IllegalArgumentException("You must supply a prefix");
+		}
+		Element ctx = doc.createElementNS(null, "namespaceContext");
+		ctx.setAttributeNS("http://www.w3.org/2000/xmlns/", "xmlns:" + prefix.trim(), namespace);
+		return ctx;
 	}
 	
 	// for testing purposes only
