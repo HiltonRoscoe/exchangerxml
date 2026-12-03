@@ -948,7 +948,6 @@ public class WSDLParser {
 		
 		Document docRequest = XMLSupport.parse(operation.getInputMessageText());
 
-		// create the saaj based soap client
 		SOAPClient client = new SOAPClient(docRequest);
 
 		// add any attachments if required
@@ -1012,7 +1011,6 @@ public class WSDLParser {
 		
 		Document document = XMLSupport.parse(operation.getInputMessageText());
 
-		// create the saaj based soap client
 		SOAPClient client = new SOAPClient(document);
 
 		// add any attachments if required
@@ -1030,7 +1028,7 @@ public class WSDLParser {
 		// send the soap message
 		String response = client.send2(url);
 
-       // returns the whole saaj soap message (i.e includes attachments and mime headers)
+       // returns the whole SOAP response (includes attachments and mime headers)
 		return response;
 		
 		}

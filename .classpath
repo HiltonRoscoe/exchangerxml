@@ -54,12 +54,9 @@
 	<classpathentry kind="lib" path="lib/resolver.jar" sourcepath="E:/Downloads/xml-commons-1.0.b2.zip"/>
 	<classpathentry kind="lib" path="lib/rome-0.9.jar"/>
 	<classpathentry kind="lib" path="lib/rome-fetcher-0.9.jar"/>
-	<classpathentry kind="lib" path="lib/saaj-api.jar"/>
-	<classpathentry kind="lib" path="lib/saaj-impl.jar"/>
 	<classpathentry kind="lib" path="lib/saxon.jar"/>
 	<classpathentry kind="lib" path="lib/saxon9he.jar" sourcepath="E:/Downloads/Saxon/saxonb9-1-0-3source.zip"/>
 	<classpathentry kind="lib" path="lib/serializer.jar"/>
-	<classpathentry kind="lib" path="lib/soap.jar"/>
 	<classpathentry kind="lib" path="lib/trang.jar"/>
 	<classpathentry kind="lib" path="lib/wsdl4j.jar"/>
 	<classpathentry kind="lib" path="lib/xalan.jar"/>
