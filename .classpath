@@ -30,7 +30,10 @@
 	<classpathentry kind="lib" path="lib/bounce.jar"/>
 	<classpathentry kind="lib" path="lib/bsf.jar"/>
 	<classpathentry kind="lib" path="lib/commons.jar"/>
-	<classpathentry kind="lib" path="lib/commons-httpclient.jar"/>
+	<classpathentry kind="lib" path="lib/httpclient5.jar"/>
+	<classpathentry kind="lib" path="lib/httpcore5.jar"/>
+	<classpathentry kind="lib" path="lib/httpcore5-h2.jar"/>
+	<classpathentry kind="lib" path="lib/slf4j-api.jar"/>
 	<classpathentry kind="lib" path="lib/commons-logging.jar"/>
 	<classpathentry kind="lib" path="lib/commons-net.jar"/>
 	<classpathentry kind="lib" path="lib/dom4j.jar"/>
@@ -50,6 +53,7 @@
 	<classpathentry kind="lib" path="lib/jing.jar"/>
 	<classpathentry kind="lib" path="lib/jisp.jar"/>
 	<classpathentry kind="lib" path="lib/js.jar"/>
+	<classpathentry kind="lib" path="lib/rhino-tools.jar"/>
 	<classpathentry kind="lib" path="lib/kunststoff.jar"/>
 	<classpathentry kind="lib" path="lib/l2fprod-common-directorychooser.jar"/>
 	<classpathentry kind="lib" path="lib/l2fprod-common-totd.jar"/>
@@ -64,8 +68,8 @@
 	<classpathentry kind="lib" path="lib/commons-codec.jar"/>
 	<classpathentry kind="lib" path="lib/SparseBitSet.jar"/>
 	<classpathentry kind="lib" path="lib/resolver.jar" sourcepath="E:/Downloads/xml-commons-1.0.b2.zip"/>
-	<classpathentry kind="lib" path="lib/rome-0.9.jar"/>
-	<classpathentry kind="lib" path="lib/rome-fetcher-0.9.jar"/>
+	<classpathentry kind="lib" path="lib/rome.jar"/>
+	<classpathentry kind="lib" path="lib/rome-utils.jar"/>
 	<classpathentry kind="lib" path="lib/saxon.jar"/>
 	<classpathentry kind="lib" path="lib/saxon9he.jar" sourcepath="E:/Downloads/Saxon/saxonb9-1-0-3source.zip"/>
 	<classpathentry kind="lib" path="lib/serializer.jar"/>

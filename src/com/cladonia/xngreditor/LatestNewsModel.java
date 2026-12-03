@@ -11,27 +11,21 @@ package com.cladonia.xngreditor;
 
 import java.util.Date;
 import java.util.List;
+import java.io.ByteArrayInputStream;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.IOException;
-import java.net.MalformedURLException;
-import java.net.URL;
 import java.util.Collection;
+
+import org.xml.sax.InputSource;
 
 import com.l2fprod.common.swing.tips.DefaultTip;
 import com.l2fprod.common.swing.tips.DefaultTipModel;
-import com.sun.syndication.feed.synd.SyndEntry;
-import com.sun.syndication.feed.synd.SyndFeed;
-import com.sun.syndication.fetcher.FeedFetcher;
-import com.sun.syndication.fetcher.FetcherEvent;
-import com.sun.syndication.fetcher.FetcherListener;
-import com.sun.syndication.fetcher.impl.FeedFetcherCache;
-import com.sun.syndication.fetcher.impl.HashMapFeedInfoCache;
-import com.sun.syndication.fetcher.impl.HttpURLFeedFetcher;
-import com.sun.syndication.fetcher.impl.SyndFeedInfo;
-import com.sun.syndication.io.FeedException;
-import com.sun.syndication.io.SyndFeedInput;
-import com.sun.syndication.io.SyndFeedOutput;
+import com.rometools.rome.feed.synd.SyndEntry;
+import com.rometools.rome.feed.synd.SyndFeed;
+import com.rometools.rome.io.FeedException;
+import com.rometools.rome.io.SyndFeedInput;
+import com.rometools.rome.io.SyndFeedOutput;
 
 /**
  * 
@@ -55,16 +49,6 @@ public class LatestNewsModel extends DefaultTipModel {
 		// rss
 		// http://www.quotationspage.com/data/qotd.rss
 		try {
-			URL feedUrl = new URL(FEED_URL_STRING);
-
-			try {
-				FeedFetcherCache feedInfoCache = HashMapFeedInfoCache
-						.getInstance();
-				FeedFetcher fetcher = new HttpURLFeedFetcher(feedInfoCache);
-				FetcherEventListenerImpl listener = new FetcherEventListenerImpl();
-				fetcher.addFetcherEventListener(listener);
-
-
 				SyndFeed loadedFeed = loadFeed();
 				Date loadedFeedDate = null;
 				if(loadedFeed != null) {
@@ -72,14 +56,14 @@ public class LatestNewsModel extends DefaultTipModel {
 					loadedFeedDate = loadedFeed.getPublishedDate();
 				}
 				
-				if(DEBUG) System.err.println("Retrieving feed " + feedUrl);
-				// Retrieve the feed.
-				// We will get a Feed Polled Event and then a
-				// Feed Retrieved event (assuming the feed is valid)
-				SyndFeed feed = fetcher.retrieveFeed(feedUrl);
+				if(DEBUG) System.err.println("Retrieving feed " + FEED_URL_STRING);
+				byte[] body = URLUtilities.readHttp(FEED_URL_STRING, null, null);
+				SyndFeedInput parser = new SyndFeedInput();
+				parser.setAllowDoctypes(false);
+				SyndFeed feed = parser.build(new InputSource(new ByteArrayInputStream(body)));
 
-				if(DEBUG) System.err.println(feedUrl + " retrieved");
-				if(DEBUG) System.err.println(feedUrl + " has a title: " + feed.getTitle()
+				if(DEBUG) System.err.println(FEED_URL_STRING + " retrieved");
+				if(DEBUG) System.err.println(FEED_URL_STRING + " has a title: " + feed.getTitle()
 						+ " and contains " + feed.getEntries().size()
 						+ " entries.");
 				
@@ -108,14 +92,9 @@ public class LatestNewsModel extends DefaultTipModel {
 					if(DEBUG) System.out.println("Tipofthedaymodel feed is null");
 				}
 
-			} catch (Exception ex) {
-				System.out.println("ERROR: " + ex.getMessage());
-				if(DEBUG) ex.printStackTrace();
-			}
-
-			
-		} catch (MalformedURLException e) {
-			e.printStackTrace();
+		} catch (Exception ex) {
+			System.out.println("ERROR: " + ex.getMessage());
+			if(DEBUG) ex.printStackTrace();
 		}
 		
 	}
@@ -153,7 +132,8 @@ public class LatestNewsModel extends DefaultTipModel {
 		
 		if(file.exists() == true) {
 			
-			SyndFeedInput input = new SyndFeedInput(true);
+			SyndFeedInput input = new SyndFeedInput();
+			input.setAllowDoctypes(false);
 			
 			
 			try {
@@ -185,72 +165,6 @@ public class LatestNewsModel extends DefaultTipModel {
 	}
 	
 	/**
-     * @param feedUrl
-     * @param urlStr
-     * @param method
-     * @param feed
-     * @return
-     * @throws MalformedURLException
-     */
-    private SyndFeedInfo buildSyndFeedInfo(URL feedUrl, String urlStr, FeedFetcherCache cache, SyndFeed feed, String lastModified, String eTag) throws MalformedURLException {
-        SyndFeedInfo syndFeedInfo;
-        syndFeedInfo = new SyndFeedInfo();
-        
-        // this may be different to feedURL because of 3XX redirects
-        syndFeedInfo.setUrl(new URL(urlStr));
-        syndFeedInfo.setId(feedUrl.toString());                					
-                
-        	if (cache != null) {
-			    // client is setup to use http delta encoding and the server supports it and has returned a delta encoded response
-			    // This response only includes new items
-			    SyndFeedInfo cachedInfo = cache.getFeedInfo(feedUrl);
-			    if (cachedInfo != null) {
-				    SyndFeed cachedFeed = cachedInfo.getSyndFeed();
-				    
-				    // set the new feed to be the orginal feed plus the new items
-				    feed = combineFeeds(cachedFeed, feed);			        
-			    }            
-			}
-		
-        if (lastModified != null) {
-            syndFeedInfo.setLastModified(lastModified);
-        }
-        
-        if (eTag != null) {
-            syndFeedInfo.setETag(eTag);
-        }
-        
-        syndFeedInfo.setSyndFeed(feed);
-        
-        return syndFeedInfo;
-    }
-    
-    /**
-	 * <p>Combine the entries in two feeds into a single feed.</p>
-	 * 
-	 * <p>The returned feed will have the same data as the newFeed parameter, with 
-	 * the entries from originalFeed appended to the end of its entries.</p>
-	 * 
-	 * @param originalFeed
-	 * @param newFeed
-	 * @return
-	 */
-	public static SyndFeed combineFeeds(SyndFeed originalFeed, SyndFeed newFeed) {
-	    SyndFeed result;
-        try {
-            result = (SyndFeed) newFeed.clone();
-            
-            result.getEntries().addAll(result.getEntries().size(), originalFeed.getEntries());
-            
-            return result;
-        } catch (CloneNotSupportedException e) {
-            IllegalArgumentException iae = new IllegalArgumentException("Cannot clone feed");
-            iae.initCause(e);
-            throw iae;
-        }        
-	}
-
-	/**
 	 * Initialise the class LatestNewsModel.java
 	 * 
 	 * @param arg0
@@ -270,24 +184,6 @@ public class LatestNewsModel extends DefaultTipModel {
 
 		super(arg0);
 		// TODO Auto-generated constructor stub
-	}
-
-	static class FetcherEventListenerImpl implements FetcherListener {
-
-		/**
-		 * @see com.sun.syndication.fetcher.FetcherListener#fetcherEvent(com.sun.syndication.fetcher.FetcherEvent)
-		 */
-		public void fetcherEvent(FetcherEvent event) {
-
-			String eventType = event.getEventType();
-			if (FetcherEvent.EVENT_TYPE_FEED_POLLED.equals(eventType)) {
-				//System.err.println("\tEVENT: Feed Polled. URL = "+ event.getUrlString());
-			} else if (FetcherEvent.EVENT_TYPE_FEED_RETRIEVED.equals(eventType)) {
-				//System.err.println("\tEVENT: Feed Retrieved. URL = "+ event.getUrlString());
-			} else if (FetcherEvent.EVENT_TYPE_FEED_UNCHANGED.equals(eventType)) {
-				//System.err.println("\tEVENT: Feed Unchanged. URL = " + event.getUrlString());
-			}
-		}
 	}
 
 }

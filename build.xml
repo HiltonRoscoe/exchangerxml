@@ -147,13 +147,17 @@
 	        <pathelement location="${lib.dir}/mail.jar"/>
 	        <pathelement location="${lib.dir}/activation.jar"/>
 	        <pathelement location="${lib.dir}/js.jar"/>
+	        <pathelement location="${lib.dir}/rhino-tools.jar"/>
 	        <pathelement location="${lib.dir}/AppleJavaExtensions.jar"/>
 	        <pathelement location="${lib.dir}/xmlsec.jar"/>
 	        <pathelement location="${lib.dir}/wsdl4j.jar"/>
 	        <pathelement location="${lib.dir}/commons-logging.jar"/>
 	        <pathelement location="${lib.dir}/commons.jar"/>
 	        <pathelement location="${lib.dir}/commons-net.jar"/>
-	        <pathelement location="${lib.dir}/commons-httpclient.jar"/>
+	        <pathelement location="${lib.dir}/httpclient5.jar"/>
+	        <pathelement location="${lib.dir}/httpcore5.jar"/>
+	        <pathelement location="${lib.dir}/httpcore5-h2.jar"/>
+	        <pathelement location="${lib.dir}/slf4j-api.jar"/>
 	        <pathelement location="${lib.dir}/jakarta-slide-webdav.jar"/>
 	        <pathelement location="${lib.dir}/nekohtml.jar"/>
 	        <pathelement location="${lib.dir}/poi.jar"/>
@@ -169,8 +173,8 @@
 	        <pathelement location="${lib.dir}/looks-1.3rc.jar"/>
 	      	<pathelement location="${lib.dir}/l2fprod-common-directorychooser.jar"/>
 	      	<pathelement location="${lib.dir}/l2fprod-common-totd.jar"/>
-	      	<pathelement location="${lib.dir}/rome-0.9.jar"/>
-			<pathelement location="${lib.dir}/rome-fetcher-0.9.jar"/>
+	      	<pathelement location="${lib.dir}/rome.jar"/>
+			<pathelement location="${lib.dir}/rome-utils.jar"/>
 			<pathelement location="${lib.dir}/jdom.jar"/>
 	      </classpath>
 	    </javac>
@@ -230,13 +234,17 @@
 	        <pathelement location="${lib.dir}/mail.jar"/>
 	        <pathelement location="${lib.dir}/activation.jar"/>
 	        <pathelement location="${lib.dir}/js.jar"/>
+	        <pathelement location="${lib.dir}/rhino-tools.jar"/>
 	        <pathelement location="${lib.dir}/AppleJavaExtensions.jar"/>
 	        <pathelement location="${lib.dir}/xmlsec.jar"/>
 	        <pathelement location="${lib.dir}/wsdl4j.jar"/>
 	        <pathelement location="${lib.dir}/commons-logging.jar"/>
 	        <pathelement location="${lib.dir}/commons.jar"/>
 	        <pathelement location="${lib.dir}/commons-net.jar"/>
-	        <pathelement location="${lib.dir}/commons-httpclient.jar"/>
+	        <pathelement location="${lib.dir}/httpclient5.jar"/>
+	        <pathelement location="${lib.dir}/httpcore5.jar"/>
+	        <pathelement location="${lib.dir}/httpcore5-h2.jar"/>
+	        <pathelement location="${lib.dir}/slf4j-api.jar"/>
 	        <pathelement location="${lib.dir}/jakarta-slide-webdav.jar"/>
 	        <pathelement location="${lib.dir}/nekohtml.jar"/>
 	        <pathelement location="${lib.dir}/poi.jar"/>
@@ -252,8 +260,8 @@
 	        <pathelement location="${lib.dir}/looks-1.3rc.jar"/>
 	      	<pathelement location="${lib.dir}/l2fprod-common-directorychooser.jar"/>
 	      	<pathelement location="${lib.dir}/l2fprod-common-totd.jar"/>
-	      	<pathelement location="${lib.dir}/rome-0.9.jar"/>
-			<pathelement location="${lib.dir}/rome-fetcher-0.9.jar"/>
+	      	<pathelement location="${lib.dir}/rome.jar"/>
+			<pathelement location="${lib.dir}/rome-utils.jar"/>
 			<pathelement location="${lib.dir}/jdom.jar"/>
 	      </classpath>
 	    </javac>

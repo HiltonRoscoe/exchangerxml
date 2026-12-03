@@ -271,8 +271,10 @@ if (!global.initialized) {
         } catch (LinkageError ex) {
             exObj = ex;
         }
-        throw Kit.initCause(new IllegalStateException(
-            "Can not load security support: "+exObj), exObj);
+        IllegalStateException failure = new IllegalStateException(
+            "Can not load security support: "+exObj);
+        failure.initCause(exObj);
+        throw failure;
     }
 
     /**
