@@ -97,7 +97,7 @@
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-compiler-plugin</artifactId>
-        <version>3.11.0</version>
+        <version>3.16.0</version>
         <configuration>
           <release>17</release>
           <showDeprecation>true</showDeprecation>
@@ -119,7 +119,7 @@
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-surefire-plugin</artifactId>
-        <version>3.2.5</version>
+        <version>3.6.1</version>
         <configuration>
           <!-- Register the XDocumentFactory so dom4j creates XElement instances
                (mirrors Main.java / XSLTDebuggerFrame.java startup) -->
@@ -133,7 +133,7 @@
       <plugin>
         <groupId>org.jacoco</groupId>
         <artifactId>jacoco-maven-plugin</artifactId>
-        <version>0.8.11</version>
+        <version>0.8.16</version>
         <executions>
           <execution>
             <id>prepare-agent</id>
@@ -151,7 +151,7 @@
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-jar-plugin</artifactId>
-        <version>3.3.0</version>
+        <version>3.5.1</version>
         <configuration>
           <finalName>xngr-editor</finalName>
           <outputDirectory>${project.basedir}</outputDirectory>
@@ -178,13 +178,14 @@
       <plugin>
         <groupId>org.codehaus.mojo</groupId>
         <artifactId>exec-maven-plugin</artifactId>
-        <version>3.1.0</version>
+        <version>3.8.0</version>
         <configuration>
           <mainClass>${main.class}</mainClass>
-          <arguments>
-            <argument>-ms256M</argument>
-            <argument>-Xss1m</argument>
-          </arguments>
+          <!--
+            exec:java runs in the Maven JVM, so the Ant run target's -ms256M
+            and -Xss1m flags are not application arguments. Those stay on
+            the Ant <jvmarg> list.
+          -->
         </configuration>
       </plugin>
 
@@ -207,7 +208,7 @@
           <plugin>
             <groupId>org.apache.maven.plugins</groupId>
             <artifactId>maven-assembly-plugin</artifactId>
-            <version>3.6.0</version>
+            <version>3.8.0</version>
             <configuration>
               <descriptors>
                 <descriptor>src/assembly/distribution.xml</descriptor>
@@ -237,7 +238,14 @@
     <dependencies>
       <!-- commons-codec stays managed. HttpClient 5 and POI both use it. -->
       <dependency>
-        <groupId>commons-codec</groupId><artifactId>commons-codec</artifactId><version>1.17.2</version>
+        <groupId>commons-codec</groupId><artifactId>commons-codec</artifactId><version>1.23.0</version>
+      </dependency>
+      <!--
+        commons-net 3.13 declares commons-io 2.21 on the compile classpath.
+        POI already resolved 2.22.0, and that is the jar in lib/. Keep it.
+      -->
+      <dependency>
+        <groupId>commons-io</groupId><artifactId>commons-io</artifactId><version>2.22.0</version>
       </dependency>
     </dependencies>
   </dependencyManagement>
@@ -396,32 +404,30 @@
 
     <!-- ── Apache Commons ── -->
     <!--
-      commons-collections is used directly by ErrorList.java but was not declared
-      in the original build.xml (it arrived as a transitive dependency of other JARs).
+      collections4 4.6.0 replaces commons-collections 3.2.2. The 3.x package
+      was only imported, unused, by ErrorList. POI already uses this jar.
+      Do not take the versions-maven-plugin date coordinate 20040616.
     -->
     <dependency>
-      <groupId>commons-collections</groupId><artifactId>commons-collections</artifactId><version>3.2.2</version>
+      <groupId>org.apache.commons</groupId><artifactId>commons-collections4</artifactId><version>4.6.0</version>
     </dependency>
     <!--
-      commons-logging 1.3.4: removes the log4j 1.x optional transitive
-      dependency.  log4j 1.2.12 carried CVE-2019-17571 (CVSS 9.8),
-      CVE-2022-23302, CVE-2022-23305, CVE-2022-23307.
-      The explicit exclusion ensures log4j 1.x is never pulled in even
-      via other transitives.
+      commons-logging 1.4.0. The log4j 1.x exclusion stays so log4j 1.2
+      cannot return through an optional transitive.
     -->
     <dependency>
-      <groupId>commons-logging</groupId><artifactId>commons-logging</artifactId><version>1.3.4</version>
+      <groupId>commons-logging</groupId><artifactId>commons-logging</artifactId><version>1.4.0</version>
       <exclusions>
         <exclusion><groupId>log4j</groupId><artifactId>log4j</artifactId></exclusion>
       </exclusions>
     </dependency>
     <dependency>
       <!-- commons.jar contains org.apache.commons.cli -->
-      <groupId>commons-cli</groupId><artifactId>commons-cli</artifactId><version>1.0</version>
+      <groupId>commons-cli</groupId><artifactId>commons-cli</artifactId><version>1.11.0</version>
     </dependency>
-    <!-- commons-net 3.11.1: FTPClient/FTPReply API preserved; CVE fixes -->
+    <!-- commons-net 3.13.0: FTPClient/FTPReply stay source-compatible across 3.x -->
     <dependency>
-      <groupId>commons-net</groupId><artifactId>commons-net</artifactId><version>3.11.1</version>
+      <groupId>commons-net</groupId><artifactId>commons-net</artifactId><version>3.13.0</version>
     </dependency>
     <!--
       HttpClient 5.6.5 replaces commons-httpclient 3.0.1. The 3.x client is
@@ -560,7 +566,7 @@
     <dependency>
       <groupId>org.junit.jupiter</groupId>
       <artifactId>junit-jupiter</artifactId>
-      <version>5.10.2</version>
+      <version>6.1.3</version>
       <scope>test</scope>
     </dependency>
 
