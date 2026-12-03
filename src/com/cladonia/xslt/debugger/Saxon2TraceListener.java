@@ -23,7 +23,6 @@ import javax.security.auth.login.Configuration;
 import javax.xml.transform.stream.StreamResult;
 import java.io.OutputStreamWriter;
 
-import net.sf.saxon.expr.parser.Location;
 import net.sf.saxon.lib.*;
 import net.sf.saxon.serialize.Emitter;
 import net.sf.saxon.event.Receiver;
@@ -31,14 +30,13 @@ import net.sf.saxon.serialize.XMLEmitter;
 import net.sf.saxon.om.NamePool;
 import net.sf.saxon.om.Item;
 import net.sf.saxon.style.XSLTemplate;
-import net.sf.saxon.trace.InstructionInfo;
+import net.sf.saxon.trace.Traceable;
 import net.sf.saxon.expr.XPathContext;
 import net.sf.saxon.style.StyleElement;
 import net.sf.saxon.om.NodeInfo;
 //tcurley 07-05-08 changed for saxon 9
 //import net.sf.saxon.style.StandardNames;
 import net.sf.saxon.om.StandardNames;
-import net.sf.saxon.trace.LocationKind;
 import net.sf.saxon.type.Type;
 import net.sf.saxon.Controller;
 import net.sf.saxon.type.SchemaType;
@@ -121,21 +119,7 @@ public class Saxon2TraceListener implements TraceListener {
         }
 
 
-        switch (construct) {
-            case LocationKind.LITERAL_RESULT_ELEMENT:
-                return "LRE";
-            case LocationKind.LITERAL_RESULT_ATTRIBUTE:
-                return "ATTR";
-            case LocationKind.LET_EXPRESSION:
-                return "xsl:variable";
-            case LocationKind.EXTENSION_INSTRUCTION:
-                return "extension-instruction";
-            case LocationKind.TRACE_CALL:
-                return "user-trace";
-            default:
-                return null;
-
-            }
+        return null;
 
             //return null;
 
@@ -178,38 +162,61 @@ public class Saxon2TraceListener implements TraceListener {
 
  
 
-  public void enter(InstructionInfo instruction, XPathContext context)
-  {
-	//System.out.println("enter");
-    //System.out.println("The class of instruction is"  + instruction.getClass().getName());
-
-
-    int infotype = instruction.getConstructType();
-    //tcurley 07-05-08 changed for saxon 9
-    //int objectNameCode = instruction.getObjectNameCode();
-    String tag = tag(infotype);
-    if (tag==null) {
-        // this TraceListener ignores some events to reduce the volume of output
-        return;
-    }
-    NamePool pool = context.getController().getConfiguration().getNamePool();
-    String msg = /*AbstractTraceListener.spaces(indent) + '<' +*/ tag;
-
-    //String n = (String)instruction.getProperty("name");
-    //if (n!=null) {
-    //    msg += " name=\"" + n + '"';
-    //} else if (objectNameCode != -1) {
-    //     msg += " name=\"" + pool.getDisplayName(objectNameCode) + '"';
-    //}
-
-    //System.out.println(msg);
-    
-    //System.out.println("The class of instruction is"  + instruction.getClass().getName());
-
-    
-    if (!(instruction instanceof StyleElement))
+  private void recordTraceLocation(Traceable instruction) {
+    net.sf.saxon.s9api.Location location = instruction.getLocation();
+    if (location == null || location.getSystemId() == null) {
       return;
-   
+    }
+    _isStylesheetStartTag = true;
+    _stylesheetDisplayName = instruction instanceof net.sf.saxon.trace.TraceableComponent
+        ? ((net.sf.saxon.trace.TraceableComponent) instruction).getTracingTag()
+        : "";
+    _stylesheetLocalName = _stylesheetDisplayName;
+    _stylesheetURI = "";
+    this._currentStylesheetFilename = Breakpoint.normalizeFilename(location.getSystemId());
+    this._currentStylesheetLineNumber = location.getLineNumber();
+    this._currentStylesheetColumnNumber = location.getColumnNumber();
+    if (this._currentStylesheetFilename != null) {
+      _xslFilesMap.put(this._currentStylesheetFilename, this._currentStylesheetFilename);
+    }
+    if (handleImmediateStop() == true) {
+      this._XSLTDebugger.command(XSLTDebugger.COMMAND_STEP);
+    }
+    if (this._XSLTDebugger.getCommand() == XSLTDebugger.COMMAND_RUN_TO_END) {
+      return;
+    }
+    XSLTStatus status = new XSLTStatus(
+        this._currentStylesheetFilename,
+        this._currentStylesheetLineNumber,
+        this._currentStylesheetColumnNumber,
+        _stylesheetDisplayName,
+        _stylesheetLocalName,
+        _stylesheetURI,
+        _isStylesheetStartTag,
+        this._currentInputFilename,
+        this._currentInputLineNumber,
+        -1,
+        _inputDisplayName,
+        _inputLocalName,
+        _inputURI,
+        _isInputStartTag);
+    if ((_isInputBreakpoint == true) || this._XSLTDebugger.isStylesheetBreakpoint(_currentStylesheetFilename, _currentStylesheetLineNumber)) {
+      stoppedOn(XSLTDebugger.STOPPED_ON_STYLESHEET_BREAKPOINT, status);
+      _isInputBreakpoint = false;
+    } else if (this._XSLTDebugger.getCommand() == XSLTDebugger.COMMAND_STEP) {
+      stoppedOn(XSLTDebugger.STOPPED_ON_STYLESHEET_LINECHANGE, status);
+    }
+    this._previousStylesheetLineNumber = this._currentStylesheetLineNumber;
+    this._previousStylesheetFilename = this._currentStylesheetFilename;
+  }
+
+  public void enter(Traceable instruction, java.util.Map<String, Object> properties, XPathContext context)
+  {
+    if (!(instruction instanceof StyleElement)) {
+      recordTraceLocation(instruction);
+      return;
+    }
+
     _isStylesheetStartTag = true;
 
     StyleElement styleElement = (StyleElement) instruction ;
@@ -218,7 +225,7 @@ public class Saxon2TraceListener implements TraceListener {
     NamePool np = styleElement.getNamePool();
     int code = styleElement.getFingerprint();
     _stylesheetLocalName = np.getLocalName(code);
-    _stylesheetURI = np.getURI(code);
+    _stylesheetURI = np.getURI(code).toString();
     _stylesheetDisplayName = np.getDisplayName(code);
 
     //_stylesheetLocalName = styleElement.getLocalName();
@@ -437,7 +444,7 @@ public class Saxon2TraceListener implements TraceListener {
 
 
 
-  public void leave(InstructionInfo instruction)
+  public void leave(Traceable instruction)
   {
 //System.out.println("leave(InstructionInfo instruction)");
 
@@ -455,7 +462,7 @@ public class Saxon2TraceListener implements TraceListener {
     NamePool np = styleElement.getNamePool();
     int code = styleElement.getFingerprint();
     _stylesheetLocalName = np.getLocalName(code);
-    _stylesheetURI = np.getURI(code);
+    _stylesheetURI = np.getURI(code).toString();
     _stylesheetDisplayName = np.getDisplayName(code);
     
     //_stylesheetLocalName = styleElement.getLocalName();
@@ -652,7 +659,7 @@ public class Saxon2TraceListener implements TraceListener {
 
     _isInputStartTag = true;
     _inputLocalName = np.getLocalName(code);
-    _inputURI = np.getURI(code);
+    _inputURI = np.getURI(code).toString();
     _inputDisplayName = np.getDisplayName(code);
     this._currentInputLineNumber = element.getLineNumber();
 
@@ -745,7 +752,7 @@ public class Saxon2TraceListener implements TraceListener {
 
     _isInputStartTag = true;
     _inputLocalName = np.getLocalName(code);
-    _inputURI = np.getURI(code);
+    _inputURI = np.getURI(code).toString();
     _inputDisplayName = np.getDisplayName(code);
      
     }
@@ -948,12 +955,7 @@ public class Saxon2TraceListener implements TraceListener {
 
     try
     {
-        emitter.setStreamResult(this._XSLTDebugger._sresult);
-    	ParseOptions options = new ParseOptions();
-        options.setSchemaValidationMode(Validation.STRICT);
-
-        //TODO: Find replacement
-    	//context.changeOutputDestination(emitter, options);
+        // Saxon 13 no longer redirects the result through XMLEmitter.setStreamResult.
     } 
 	catch (Exception ex)
     {
