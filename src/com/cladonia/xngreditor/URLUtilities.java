@@ -9,6 +9,7 @@
 package com.cladonia.xngreditor;
 
 import java.io.BufferedWriter;
+import java.io.ByteArrayInputStream;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
@@ -19,16 +20,27 @@ import java.io.OutputStreamWriter;
 import java.io.UnsupportedEncodingException;
 import java.net.MalformedURLException;
 import java.net.PasswordAuthentication;
+import java.net.URI;
+import java.net.URISyntaxException;
 import java.net.URL;
+import java.nio.charset.StandardCharsets;
+import java.util.Base64;
 import java.util.StringTokenizer;
 
-import org.apache.commons.httpclient.HttpException;
-import org.apache.commons.httpclient.HttpURL;
-import org.apache.commons.httpclient.HttpsURL;
 import org.apache.commons.net.ftp.FTP;
 import org.apache.commons.net.ftp.FTPClient;
 import org.apache.commons.net.ftp.FTPReply;
-import org.apache.webdav.lib.WebdavResource;
+import org.apache.hc.client5.http.auth.AuthScope;
+import org.apache.hc.client5.http.auth.UsernamePasswordCredentials;
+import org.apache.hc.client5.http.classic.methods.HttpGet;
+import org.apache.hc.client5.http.classic.methods.HttpPut;
+import org.apache.hc.client5.http.classic.methods.HttpUriRequestBase;
+import org.apache.hc.client5.http.impl.auth.BasicCredentialsProvider;
+import org.apache.hc.client5.http.impl.classic.CloseableHttpClient;
+import org.apache.hc.client5.http.impl.classic.HttpClients;
+import org.apache.hc.core5.http.ContentType;
+import org.apache.hc.core5.http.io.entity.ByteArrayEntity;
+import org.apache.hc.core5.http.io.entity.EntityUtils;
 import org.bounce.net.DefaultAuthenticator;
 
 import com.cladonia.xml.XngrURLUtilities;
@@ -930,12 +942,7 @@ public class URLUtilities {
 				}
 			} catch ( Exception e) {
 //				System.out.println( "Could not use normal http connection, because of:\n"+e.getMessage());
-				// try it with webdav
-				WebdavResource webdav = createWebdavResource( toString( url), username, password);
-
-				stream = webdav.getMethodData( toString( url));
-				
-				webdav.close();
+				stream = new ByteArrayInputStream(readHttp(toString(url), username, password));
 			}
 		} else if ( protocol.equals( "ftp")) {
 			FTPClient client = null;
@@ -1088,13 +1095,7 @@ public class URLUtilities {
 			}
 
 		} else if ( protocol.equals( "http") || protocol.equals( "https")) {
-			WebdavResource webdav = createWebdavResource( toString( url), username, password);
-			if ( webdav != null) {
-				webdav.putMethod( url.getPath(), input);
-				webdav.close();
-			} else {
-			    throw new IOException( "Could not transfer file \""+url.getFile()+"\".");
-			}
+			writeHttp(toString(url), input, username, password);
 		} else if ( protocol.equals( "file")){
 			FileOutputStream stream = new FileOutputStream( toFile( url));
 			BufferedWriter writer = new BufferedWriter( new OutputStreamWriter( stream, encoding));
@@ -1116,49 +1117,68 @@ public class URLUtilities {
 		}
 	}
 	
-	private static WebdavResource createWebdavResource( String uri, String username, String password) throws IOException {
-		WebdavResource webdavResource = null;
-		
-		if ( !uri.endsWith( "/")) {
-			int index = uri.lastIndexOf( '/');
-			
-			if ( index != -1) { 
-				uri = uri.substring( 0, index+1);
-			}
-		}
-
-		HttpURL httpURL = null;
-
-		if ( uri.startsWith( "https")) { 
-        	httpURL = new HttpsURL( uri.toCharArray());
-        } else { 
-            httpURL = new HttpURL( uri.toCharArray());
-        }
-
+	static byte[] readHttp(String uri, String username, String password) throws IOException {
 		try {
-            // Set up for processing WebDAV resources
-			webdavResource = new WebdavResource(httpURL);
-		} catch ( HttpException we) {
-			// try with authorization ...
-			we.printStackTrace();
-//			System.out.println( we.getReasonCode()+": "+we.getReason());
-            if ((username == null) || (username.length() == 0)) {
-            	if ( webdavResource != null) {
-            		webdavResource.close();
-            	}
+			return exchange(new HttpGet(uri), null, null, null);
+		} catch (IOException first) {
+			if (username == null || username.length() == 0) {
+				throw first;
+			}
+			return exchange(new HttpGet(uri), null, username, password);
+		}
+	}
 
-            	return null;
-            }
+	static void writeHttp(String uri, InputStream input, String username, String password) throws IOException {
+		byte[] body = input.readAllBytes();
+		try {
+			exchange(new HttpPut(uri), body, null, null);
+		} catch (IOException first) {
+			if (username == null || username.length() == 0) {
+				throw new IOException("Could not transfer file \"" + uri + "\".", first);
+			}
+			exchange(new HttpPut(uri), body, username, password);
+		}
+	}
 
-            if ( webdavResource != null) {
-                webdavResource.close();
-            }
-            
-            httpURL.setUserinfo( username, password);
+	private static byte[] exchange(HttpUriRequestBase request, byte[] body, String username, String password) throws IOException {
+		if (body != null) {
+			request.setEntity(new ByteArrayEntity(body, ContentType.APPLICATION_OCTET_STREAM));
+		}
+		if (username != null && username.length() > 0) {
+			String token = username + ":" + (password == null ? "" : password);
+			String encoded = Base64.getEncoder().encodeToString(token.getBytes(StandardCharsets.ISO_8859_1));
+			request.setHeader("Authorization", "Basic " + encoded);
+		}
+		final URI target;
+		try {
+			target = request.getUri();
+		} catch (URISyntaxException e) {
+			throw new IOException(e);
+		}
+		try (CloseableHttpClient client = client(target, username, password)) {
+			return client.execute(request, response -> {
+				int code = response.getCode();
+				if (code >= 400) {
+					EntityUtils.consume(response.getEntity());
+					throw new IOException("HTTP " + code + " for " + request.getRequestUri());
+				}
+				if (response.getEntity() == null) {
+					return new byte[0];
+				}
+				return EntityUtils.toByteArray(response.getEntity());
+			});
+		}
+	}
 
-            webdavResource = new WebdavResource( httpURL);
-        }
-		
-		return webdavResource;
+	private static CloseableHttpClient client(URI uri, String username, String password) {
+		if (username == null || username.length() == 0) {
+			return HttpClients.createDefault();
+		}
+		BasicCredentialsProvider provider = new BasicCredentialsProvider();
+		char[] secret = password == null ? new char[0] : password.toCharArray();
+		provider.setCredentials(
+				new AuthScope(uri.getHost(), uri.getPort()),
+				new UsernamePasswordCredentials(username, secret));
+		return HttpClients.custom().setDefaultCredentialsProvider(provider).build();
 	}
 }
