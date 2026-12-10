@@ -7,7 +7,7 @@
     • lib/local-repo – 5 JARs not published to Maven Central
                        (bounce, MDateSelector, AppleJavaExtensions, jdic, jisp)
     • system scope   – 4 JARs where the available Central version has
-                       incompatible APIs (dom4j 1.x, Saxon 6.x, l2fprod-common-*)
+                       incompatible APIs (Saxon 6.x, l2fprod-common-*)
 
   Ant → Maven lifecycle mapping
   ════════════════════════════
@@ -272,13 +272,18 @@
     <dependency>
       <groupId>xml-resolver</groupId><artifactId>xml-resolver</artifactId><version>1.2</version>
     </dependency>
+    <!--
+      dom4j 2.2.0 replaces the system-scope 1.x jar. Jaxen's transitive
+      dom4j:dom4j 1.6.1 is excluded so the two jars cannot share a classpath.
+    -->
     <dependency>
       <groupId>jaxen</groupId><artifactId>jaxen</artifactId><version>1.1.1</version>
+      <exclusions>
+        <exclusion><groupId>dom4j</groupId><artifactId>dom4j</artifactId></exclusion>
+      </exclusions>
     </dependency>
-    <!-- dom4j 1.5.x/1.6.x are not synced to Maven Central; keep bundled JAR (system) -->
     <dependency>
-      <groupId>com.vendor</groupId><artifactId>dom4j</artifactId><version>local</version>
-      <scope>system</scope><systemPath>${lib}/dom4j.jar</systemPath>
+      <groupId>org.dom4j</groupId><artifactId>dom4j</artifactId><version>2.2.0</version>
     </dependency>
     <dependency>
       <groupId>jdom</groupId><artifactId>jdom</artifactId><version>1.0</version>
