@@ -33,7 +33,7 @@ import javax.xml.transform.stream.StreamSource;
 import net.sf.saxon.Configuration;
 import net.sf.saxon.Controller;
 import net.sf.saxon.lib.FeatureKeys;
-import net.sf.saxon.serialize.MessageEmitter;
+import java.io.OutputStream;
 import net.sf.saxon.expr.instruct.TerminationException;
 import net.sf.saxon.om.SequenceIterator;
 import net.sf.saxon.query.DynamicQueryContext;
@@ -79,7 +79,7 @@ public class ScenarioProcessor {
 	private ExchangerDocument document		= null;
 	private ScenarioProperties scenario		= null;
 	
-	private MessageEmitter messageEmitter = null;
+	private OutputStream messageOutput = null;
 	
 	public ScenarioProcessor( ScenarioProperties scenario, ExchangerDocument current) {
 		this.scenario = scenario;
@@ -106,8 +106,8 @@ public class ScenarioProcessor {
 		return factory;
 	}
 	
-	public void setMessageEmitter(MessageEmitter me) {
-		this.messageEmitter = me;
+	public void setMessageOutput(OutputStream messageOutput) {
+		this.messageOutput = messageOutput;
 	}
 	
 	public void setErrorListener(ErrorListener errorListener) {
@@ -323,10 +323,19 @@ public class ScenarioProcessor {
 		if(traceListener != null) {
 			
 			transformer.setParameter(FeatureKeys.TRACE_LISTENER, traceListener);
-			((net.sf.saxon.jaxp.TransformerImpl)transformer).getUnderlyingController().addTraceListener(traceListener);
-			((net.sf.saxon.jaxp.TransformerImpl)transformer).getUnderlyingController().setMessageEmitter(messageEmitter);
-			 
-			
+			net.sf.saxon.trans.XsltController controller =
+					((net.sf.saxon.jaxp.TransformerImpl)transformer).getUnderlyingController();
+			controller.addTraceListener(traceListener);
+			if (messageOutput != null) {
+				controller.setMessageHandler(message -> {
+					try {
+						messageOutput.write((message.getStringValue() + "\n").getBytes(java.nio.charset.StandardCharsets.UTF_8));
+						messageOutput.flush();
+					} catch (IOException e) {
+						// A message sink failure should not hide the transform result.
+					}
+				});
+			}
 		}		
 		
 		transformer.transform( document, result);
@@ -402,7 +411,7 @@ public class ScenarioProcessor {
         DynamicQueryContext dynamicContext = new DynamicQueryContext( config);
 
         if ( input != null) {
-	    	dynamicContext.setContextItem(xquery.buildDocument( input).getRootNode());
+	    	dynamicContext.setContextItem(config.buildDocumentTree( input).getRootNode());
         }
         
         try {

@@ -32,14 +32,6 @@ import javax.xml.transform.TransformerFactory;
 import javax.xml.transform.sax.SAXSource;
 import javax.xml.transform.stream.StreamSource;
 
-import net.sf.saxon.Configuration;
-import net.sf.saxon.event.PipelineConfiguration;
-import net.sf.saxon.expr.XPathContext;
-import net.sf.saxon.om.Item;
-import net.sf.saxon.serialize.MessageEmitter;
-import net.sf.saxon.trace.InstructionInfo;
-import net.sf.saxon.lib.TraceListener;
-
 import org.apache.fop.apps.FOPException;
 import org.bounce.util.BrowserLauncher;
 import org.xml.sax.InputSource;
@@ -763,22 +755,8 @@ public class ScenarioUtilities {
 				schematronTraceListener = new SchematronTraceListener(editor);
 				//messageOutputStream = new ByteArrayOutputStream();
 				messageOutputStream = new SchematronMessageOutputStream(editor, schematronTraceListener, scenario.getInputURL());
-				MessageEmitter me = new MessageEmitter();
-				//me.setWriter(messageOutputStream);
-				//set to avoid null issue.
-				me.setPipelineConfiguration(new PipelineConfiguration(new Configuration()));
-				me.setOutputStream(messageOutputStream);
-				
-				Properties props = new Properties(); 
-				props.put(OutputKeys.OMIT_XML_DECLARATION, "yes");
-				me.setOutputProperties(props);
-				
-				schematronTraceListener.setMessageEmitter(me);
-				
 				schematronTraceListener.setMessageOutputStream(messageOutputStream);
-
-				
-				processor.setMessageEmitter(me);
+				processor.setMessageOutput(messageOutputStream);
 				//processor.executeWithTraceListener(traceListener);
 				
 			}
