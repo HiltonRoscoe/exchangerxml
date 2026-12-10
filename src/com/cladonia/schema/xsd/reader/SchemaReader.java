@@ -12,6 +12,9 @@ import java.util.regex.Pattern;
 
 import org.apache.xerces.impl.xs.SchemaGrammar;
 import org.apache.xerces.impl.xs.XMLSchemaLoader;
+import org.apache.xerces.impl.xs.XSDDescription;
+import org.apache.xerces.xni.XMLResourceIdentifier;
+import org.apache.xerces.xni.parser.XMLEntityResolver;
 import org.apache.xerces.xni.parser.XMLErrorHandler;
 import org.apache.xerces.xni.parser.XMLInputSource;
 import org.apache.xerces.xni.parser.XMLParseException;
@@ -31,6 +34,8 @@ import com.cladonia.schema.xsd.SchemaException;
  */
 public class SchemaReader {
 	private static final Pattern ROOT = Pattern.compile("<[^!?]?[^>]*schema\\b[^>]*>", Pattern.DOTALL);
+	private static final String DISALLOW_DOCTYPE_DECL =
+			"http://apache.org/xml/features/disallow-doctype-decl";
 
 	private final XMLInputSource source;
 	private boolean validation = true;
@@ -62,6 +67,11 @@ public class SchemaReader {
 	public Schema read() throws SchemaException {
 		try {
 			XMLSchemaLoader loader = new XMLSchemaLoader();
+			// This Xerces build does not honor ACCESS_EXTERNAL_DTD on
+			// XMLSchemaLoader. Reject the DOCTYPE, and refuse every external
+			// resource that is not an xs:include, xs:import, or xs:redefine.
+			loader.setFeature(DISALLOW_DOCTYPE_DECL, true);
+			loader.setEntityResolver(SCHEMA_RESOLVER);
 			loader.setErrorHandler(new XMLErrorHandler() {
 				public void warning(String domain, String key, XMLParseException exception) {
 				}
@@ -154,6 +164,15 @@ public class SchemaReader {
 			// The component model is already loaded. Form defaults stay unqualified.
 		}
 	}
+
+	private static final XMLEntityResolver SCHEMA_RESOLVER = new XMLEntityResolver() {
+		public XMLInputSource resolveEntity(XMLResourceIdentifier identifier) throws XNIException, IOException {
+			if (identifier instanceof XSDDescription) {
+				return null;
+			}
+			throw new IOException("External DTD and parameter entities are not resolved");
+		}
+	};
 
 	private static Form form(String tag, String name) {
 		return "qualified".equals(attribute(tag, name)) ? Form.Qualified : Form.Unqualified;
