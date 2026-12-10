@@ -149,7 +149,7 @@
 	        <pathelement location="${lib.dir}/nekohtml.jar"/>
 	        <pathelement location="${lib.dir}/poi.jar"/>
 	        <pathelement location="${lib.dir}/xbean.jar"/>
-	        <pathelement location="${lib.dir}/xbean_xpath.jar"/>
+	        <pathelement location="${lib.dir}/log4j-api.jar"/>
 	        <pathelement location="${lib.dir}/jdic.jar"/>
 	        <pathelement location="${lib.dir}/JbcGrid.jar"/>
 	        <pathelement location="${lib.dir}/JbcBeansEvaluation.jar"/>
@@ -219,7 +219,7 @@
 	        <pathelement location="${lib.dir}/nekohtml.jar"/>
 	        <pathelement location="${lib.dir}/poi.jar"/>
 	        <pathelement location="${lib.dir}/xbean.jar"/>
-	        <pathelement location="${lib.dir}/xbean_xpath.jar"/>
+	        <pathelement location="${lib.dir}/log4j-api.jar"/>
 	        <pathelement location="${lib.dir}/jdic.jar"/>
 	        <pathelement location="${lib.dir}/JbcGrid.jar"/>
 	        <pathelement location="${lib.dir}/JbcBeansEvaluation.jar"/>
