@@ -3,6 +3,7 @@ package com.cladonia.xngreditor.actions;
 import static org.junit.jupiter.api.Assertions.*;
 
 import java.io.ByteArrayOutputStream;
+import java.io.File;
 import java.net.URL;
 
 import javax.xml.transform.Transformer;
@@ -12,7 +13,10 @@ import javax.xml.transform.sax.SAXSource;
 import javax.xml.transform.stream.StreamResult;
 import javax.xml.transform.stream.StreamSource;
 
-import org.apache.fop.apps.Driver;
+import org.apache.fop.apps.FOUserAgent;
+import org.apache.fop.apps.Fop;
+import org.apache.fop.apps.FopFactory;
+import org.apache.fop.apps.MimeConstants;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
@@ -128,16 +132,15 @@ class ExecuteFOTest {
     @Test
     @DisplayName("FOP renders direct FO document to PDF bytes")
     void fopRendersFoToPdf() throws Exception {
-        Driver driver = new Driver();
-        driver.setRenderer(Driver.RENDER_PDF);
-
         ByteArrayOutputStream pdfOut = new ByteArrayOutputStream();
-        driver.setOutputStream(pdfOut);
+        FopFactory fopFactory = FopFactory.newInstance(new File(".").toURI());
+        FOUserAgent agent = fopFactory.newFOUserAgent();
+        Fop fop = fopFactory.newFop(MimeConstants.MIME_PDF, agent, pdfOut);
 
         InputSource foInput = new InputSource(foUrl.openStream());
         foInput.setSystemId(foUrl.toString());
-        driver.setInputSource(foInput);
-        driver.run();
+        TransformerFactory.newInstance().newTransformer()
+                .transform(new SAXSource(foInput), new SAXResult(fop.getDefaultHandler()));
 
         byte[] pdfBytes = pdfOut.toByteArray();
         assertTrue(pdfBytes.length > 0, "PDF output should not be empty");
@@ -159,15 +162,13 @@ class ExecuteFOTest {
 
         StreamSource stylesheet = new StreamSource(foXslUrl.openStream(), foXslUrl.toString());
 
-        // Step 2: Pipe XSLT output directly into FOP
-        Driver driver = new Driver();
-        driver.setRenderer(Driver.RENDER_PDF);
-
         ByteArrayOutputStream pdfOut = new ByteArrayOutputStream();
-        driver.setOutputStream(pdfOut);
+        FopFactory fopFactory = FopFactory.newInstance(new File(".").toURI());
+        FOUserAgent agent = fopFactory.newFOUserAgent();
+        Fop fop = fopFactory.newFop(MimeConstants.MIME_PDF, agent, pdfOut);
 
         Transformer transformer = TransformerFactory.newInstance().newTransformer(stylesheet);
-        transformer.transform(input, new SAXResult(driver.getContentHandler()));
+        transformer.transform(input, new SAXResult(fop.getDefaultHandler()));
 
         byte[] pdfBytes = pdfOut.toByteArray();
         assertTrue(pdfBytes.length > 100, "PDF output should be substantial");
@@ -180,16 +181,15 @@ class ExecuteFOTest {
     @Test
     @DisplayName("FOP renders direct FO document to TXT")
     void fopRendersFoToTxt() throws Exception {
-        Driver driver = new Driver();
-        driver.setRenderer(Driver.RENDER_TXT);
-
         ByteArrayOutputStream txtOut = new ByteArrayOutputStream();
-        driver.setOutputStream(txtOut);
+        FopFactory fopFactory = FopFactory.newInstance(new File(".").toURI());
+        FOUserAgent agent = fopFactory.newFOUserAgent();
+        Fop fop = fopFactory.newFop(MimeConstants.MIME_PLAIN_TEXT, agent, txtOut);
 
         InputSource foInput = new InputSource(foUrl.openStream());
         foInput.setSystemId(foUrl.toString());
-        driver.setInputSource(foInput);
-        driver.run();
+        TransformerFactory.newInstance().newTransformer()
+                .transform(new SAXSource(foInput), new SAXResult(fop.getDefaultHandler()));
 
         String txt = txtOut.toString("UTF-8");
         assertTrue(txt.length() > 0, "TXT output should not be empty");

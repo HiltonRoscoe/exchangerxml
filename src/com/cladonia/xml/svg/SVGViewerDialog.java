@@ -70,9 +70,6 @@ import org.apache.batik.bridge.ScriptSecurity;
 import org.apache.batik.bridge.UpdateManagerEvent;
 import org.apache.batik.bridge.UpdateManagerListener;
 import org.apache.batik.dom.StyleSheetProcessingInstruction;
-import org.apache.batik.dom.svg.SVGOMDocument;
-import org.apache.batik.dom.util.HashTable;
-import org.apache.batik.ext.swing.JAffineTransformChooser;
 import org.apache.batik.swing.JSVGCanvas;
 import org.apache.batik.swing.gvt.AbstractImageZoomInteractor;
 import org.apache.batik.swing.gvt.AbstractPanInteractor;
@@ -96,12 +93,12 @@ import org.apache.batik.transcoder.print.PrintTranscoder;
 import org.apache.batik.util.ParsedURL;
 import org.apache.batik.util.Service;
 import org.apache.batik.util.XMLResourceDescriptor;
-import org.apache.batik.util.gui.DOMViewer;
+import org.apache.batik.apps.svgbrowser.DOMViewer;
 import org.apache.batik.util.gui.URIChooser;
 import org.apache.batik.util.gui.resource.ActionMap;
 import org.apache.batik.util.gui.resource.JComponentModifier;
 import org.apache.batik.util.gui.resource.MissingListenerException;
-import org.apache.batik.util.gui.resource.ResourceManager;
+import org.apache.batik.util.resources.ResourceManager;
 import org.bounce.event.PopupListener;
 import org.w3c.dom.Element;
 import org.w3c.dom.Node;
@@ -243,7 +240,7 @@ public class SVGViewerDialog extends JDialog implements ActionMap, SVGDocumentLo
     /**
      * The transform dialog
      */
-    protected JAffineTransformChooser.Dialog transformDialog;
+    protected AffineTransformDialog.Dialog transformDialog;
 
     /**
      * The status bar.
@@ -1458,7 +1455,7 @@ public class SVGViewerDialog extends JDialog implements ActionMap, SVGDocumentLo
                 if ( n instanceof StyleSheetProcessingInstruction) {
                     StyleSheetProcessingInstruction sspi = (StyleSheetProcessingInstruction)n;
 
-                    HashTable attrs = sspi.getPseudoAttributes();
+                    Map attrs = sspi.getPseudoAttributes();
                     final String title = (String)attrs.get("title");
                     String alt = (String)attrs.get("alternate");
 
@@ -1468,11 +1465,8 @@ public class SVGViewerDialog extends JDialog implements ActionMap, SVGDocumentLo
                         button.addActionListener
                             (new java.awt.event.ActionListener() {
                                 public void actionPerformed(ActionEvent e) {
-                                    SVGOMDocument doc = (SVGOMDocument)svgCanvas.getSVGDocument();
-                                    doc.clearViewCSS();
-
                                     alternateStyleSheet = title;
-                                    svgCanvas.setSVGDocument( doc);
+                                    svgCanvas.setSVGDocument(svgCanvas.getSVGDocument());
                                 }
                             });
 
@@ -1553,7 +1547,7 @@ public class SVGViewerDialog extends JDialog implements ActionMap, SVGDocumentLo
         public void actionPerformed(ActionEvent e){
 //			System.out.println( "Set Transform");
             if (transformDialog == null){
-                transformDialog = JAffineTransformChooser.createDialog( parent, resources.getString("SetTransform.title"));
+                transformDialog = AffineTransformDialog.createDialog( parent, resources.getString("SetTransform.title"));
             }
 
             AffineTransform txf = transformDialog.showDialog();
@@ -2331,6 +2325,10 @@ public class SVGViewerDialog extends JDialog implements ActionMap, SVGDocumentLo
          * @param docURL url for the document into which the 
          *        script was found.
          */
+        /**
+         * Same-document scripts are allowed. Batik 1.20 loads no script
+         * unless the user agent returns a policy, and this is that opt-in.
+         */
         public ScriptSecurity getScriptSecurity(String scriptType, ParsedURL scriptURL, ParsedURL docURL){
             return new DefaultScriptSecurity( scriptType, scriptURL, docURL);
         }
@@ -2372,6 +2370,10 @@ public class SVGViewerDialog extends JDialog implements ActionMap, SVGDocumentLo
          * @param docURL url for the document into which the 
          *        resource was found.
          */
+        /**
+         * Images and other external resources in a document the user opened
+         * are allowed. Batik 1.20 denies them unless the user agent opts in.
+         */
         public ExternalResourceSecurity getExternalResourceSecurity(ParsedURL resourceURL, ParsedURL docURL){
 			return new RelaxedExternalResourceSecurity(resourceURL, docURL);
         }
@@ -2392,6 +2394,16 @@ public class SVGViewerDialog extends JDialog implements ActionMap, SVGDocumentLo
          * @param docURL url for the document into which the 
          *        script was found.
          */
+        public float getSourceResolution() {
+            return sourceResolution;
+        }
+
+        public void setSourceResolution(float resolution) {
+            sourceResolution = resolution;
+        }
+
+        private float sourceResolution = 96f;
+
         public void checkLoadExternalResource(ParsedURL resourceURL, ParsedURL docURL) throws SecurityException {
             ExternalResourceSecurity s =  getExternalResourceSecurity(resourceURL, docURL);
             

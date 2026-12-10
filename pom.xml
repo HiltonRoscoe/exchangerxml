@@ -304,61 +304,19 @@
       <groupId>isorelax</groupId><artifactId>isorelax</artifactId><version>20030108</version>
     </dependency>
 
-    <!-- ── Batik SVG (groupId=batik for the 1.6 release) ── -->
-    <!-- batik.jar (aggregate) is not published; individual modules cover all needed classes -->
+    <!--
+      Batik 1.20 replaces the batik 1.6 modules. batik-svgbrowser is the
+      Squiggle UI. batik-transcoder and batik-codec cover PNG, JPEG, and TIFF.
+      The 1.5 aggregate lib/batik.jar is not a dependency.
+    -->
     <dependency>
-      <groupId>batik</groupId><artifactId>batik-awt-util</artifactId><version>1.6</version>
+      <groupId>org.apache.xmlgraphics</groupId><artifactId>batik-svgbrowser</artifactId><version>1.20</version>
     </dependency>
     <dependency>
-      <groupId>batik</groupId><artifactId>batik-bridge</artifactId><version>1.6</version>
+      <groupId>org.apache.xmlgraphics</groupId><artifactId>batik-transcoder</artifactId><version>1.20</version>
     </dependency>
     <dependency>
-      <groupId>batik</groupId><artifactId>batik-css</artifactId><version>1.6</version>
-    </dependency>
-    <dependency>
-      <groupId>batik</groupId><artifactId>batik-dom</artifactId><version>1.6</version>
-    </dependency>
-    <dependency>
-      <groupId>batik</groupId><artifactId>batik-ext</artifactId><version>1.6</version>
-    </dependency>
-    <dependency>
-      <groupId>batik</groupId><artifactId>batik-extension</artifactId><version>1.6</version>
-    </dependency>
-    <dependency>
-      <groupId>batik</groupId><artifactId>batik-gui-util</artifactId><version>1.6</version>
-    </dependency>
-    <dependency>
-      <groupId>batik</groupId><artifactId>batik-gvt</artifactId><version>1.6</version>
-    </dependency>
-    <dependency>
-      <groupId>batik</groupId><artifactId>batik-parser</artifactId><version>1.6</version>
-    </dependency>
-    <dependency>
-      <groupId>batik</groupId><artifactId>batik-rasterizer</artifactId><version>1.6</version>
-    </dependency>
-    <dependency>
-      <groupId>batik</groupId><artifactId>batik-script</artifactId><version>1.6</version>
-    </dependency>
-    <dependency>
-      <groupId>batik</groupId><artifactId>batik-squiggle</artifactId><version>1.6</version>
-    </dependency>
-    <dependency>
-      <groupId>batik</groupId><artifactId>batik-svg-dom</artifactId><version>1.6</version>
-    </dependency>
-    <dependency>
-      <groupId>batik</groupId><artifactId>batik-svggen</artifactId><version>1.6</version>
-    </dependency>
-    <dependency>
-      <groupId>batik</groupId><artifactId>batik-swing</artifactId><version>1.6</version>
-    </dependency>
-    <dependency>
-      <groupId>batik</groupId><artifactId>batik-transcoder</artifactId><version>1.6</version>
-    </dependency>
-    <dependency>
-      <groupId>batik</groupId><artifactId>batik-util</artifactId><version>1.6</version>
-    </dependency>
-    <dependency>
-      <groupId>batik</groupId><artifactId>batik-xml</artifactId><version>1.6</version>
+      <groupId>org.apache.xmlgraphics</groupId><artifactId>batik-codec</artifactId><version>1.20</version>
     </dependency>
 
     <!-- ── XSLT / Saxon ── -->
@@ -391,11 +349,13 @@
     </dependency>
 
     <!-- ── PDF / FOP ── -->
+    <!--
+      FOP 2.12 replaces fop 0.20.5 and Avalon. It is built against Batik 1.20,
+      so the old batik-1.5-fop jar is not on the tree. FOP 0.20.5 cannot render
+      without org.apache.batik.gvt.renderer.StrokingTextPainter, which Batik 1.20 removed.
+    -->
     <dependency>
-      <groupId>fop</groupId><artifactId>fop</artifactId><version>0.20.5</version>
-    </dependency>
-    <dependency>
-      <groupId>avalon-framework</groupId><artifactId>avalon-framework</artifactId><version>4.1.5</version>
+      <groupId>org.apache.xmlgraphics</groupId><artifactId>fop</artifactId><version>2.12</version>
     </dependency>
 
     <!-- ── Web services ── -->

@@ -1910,17 +1910,8 @@ public class FileUtilities {
 		return net.sf.saxon.Version.getProductTitle();
 	}
 
-	private static org.apache.fop.apps.Options options = null;
-
 	public static String getFOVersion() {
-		if ( options == null) {
-			try {
-				options = new org.apache.fop.apps.Options();
-			} catch ( Exception e) {
-			}
-		}
-		
-		return org.apache.fop.apps.Version.getVersion();
+		return org.apache.fop.Version.getVersion();
 	}
 
 //	public static int convertFormat( int format) {
