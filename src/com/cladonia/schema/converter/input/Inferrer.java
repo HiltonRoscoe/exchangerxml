@@ -34,7 +34,7 @@ import com.thaiopensource.relaxng.edit.SchemaCollection;
 import com.thaiopensource.relaxng.edit.SchemaDocument;
 import com.thaiopensource.relaxng.edit.TextPattern;
 import com.thaiopensource.relaxng.edit.ZeroOrMorePattern;
-import com.thaiopensource.relaxng.output.common.Name;
+import com.thaiopensource.xml.util.Name;
 import com.thaiopensource.xml.infer.AttributeDecl;
 import com.thaiopensource.xml.infer.ChoiceParticle;
 import com.thaiopensource.xml.infer.ElementDecl;
@@ -76,7 +76,7 @@ class Inferrer {
       if (o1 instanceof RefPattern)
         return ((RefPattern)o1).getName().compareTo(((RefPattern)o2).getName());
       if (o1 instanceof ElementPattern)
-        return extractElementName(o1).compareTo(extractElementName(o2));
+        return Name.compare(extractElementName(o1), extractElementName(o2));
       return 0;
     }
 
@@ -338,7 +338,11 @@ class Inferrer {
       GroupPattern group = new GroupPattern();
       List attributeNames = new Vector();
       attributeNames.addAll(attributeDecls.keySet());
-      Collections.sort(attributeNames);
+      Collections.sort(attributeNames, new java.util.Comparator() {
+        public int compare(Object a, Object b) {
+          return Name.compare((Name)a, (Name)b);
+        }
+      });
       for (Iterator iter = attributeNames.iterator(); iter.hasNext();) {
         Name attName = (Name)iter.next();
         AttributeDecl att = (AttributeDecl)attributeDecls.get(attName);

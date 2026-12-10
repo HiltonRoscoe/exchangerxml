@@ -342,17 +342,18 @@
 
     <!-- ── Schema validation ── -->
     <!--
-      jing/trang 20091111 on Maven Central expose a different MultiInputFormat API
-      and are missing com.thaiopensource.relaxng.output.common.Name.
-      Kept as system scope until the source is updated to the new API.
+      Jing and Trang 20241231 replace the unpublished system-scope jars.
+      Jing's POM pulls Saxon-HE 9.6; this project uses Saxon-HE 13.1, so that
+      transitive is excluded. isorelax 20030108 stays.
     -->
     <dependency>
-      <groupId>com.vendor</groupId><artifactId>jing</artifactId><version>local</version>
-      <scope>system</scope><systemPath>${lib}/jing.jar</systemPath>
+      <groupId>org.relaxng</groupId><artifactId>jing</artifactId><version>20241231</version>
+      <exclusions>
+        <exclusion><groupId>net.sf.saxon</groupId><artifactId>Saxon-HE</artifactId></exclusion>
+      </exclusions>
     </dependency>
     <dependency>
-      <groupId>com.vendor</groupId><artifactId>trang</artifactId><version>local</version>
-      <scope>system</scope><systemPath>${lib}/trang.jar</systemPath>
+      <groupId>org.relaxng</groupId><artifactId>trang</artifactId><version>20241231</version>
     </dependency>
 
     <!-- ── PDF / FOP ── -->
