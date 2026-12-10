@@ -11,13 +11,13 @@ package com.cladonia.schema;
 import java.util.Enumeration;
 import java.util.Vector;
 
-import org.exolab.castor.xml.schema.AttributeDecl;
-import org.exolab.castor.xml.schema.Facet;
-import org.exolab.castor.xml.schema.Form;
-import org.exolab.castor.xml.schema.Schema;
-import org.exolab.castor.xml.schema.SimpleType;
-import org.exolab.castor.xml.schema.Union;
-import org.exolab.castor.xml.schema.simpletypes.ListType;
+import com.cladonia.schema.xsd.AttributeDecl;
+import com.cladonia.schema.xsd.Facet;
+import com.cladonia.schema.xsd.Form;
+import com.cladonia.schema.xsd.Schema;
+import com.cladonia.schema.xsd.SimpleType;
+import com.cladonia.schema.xsd.Union;
+import com.cladonia.schema.xsd.simpletypes.ListType;
 
 /**
  * The schema attribute.

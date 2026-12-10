@@ -4,10 +4,9 @@
 
   Dependencies are sourced from:
     • Maven Central  – 57 of 65 original lib/ JARs
-    • lib/local-repo – 5 JARs not published to Maven Central
-                       (bounce, MDateSelector, AppleJavaExtensions, jdic, jisp)
-    • system scope   – 4 JARs where the available Central version has
-                       incompatible APIs (Saxon 6.x, l2fprod-common-*)
+    • lib/local-repo – 4 JARs not published to Maven Central
+                       (bounce, MDateSelector, AppleJavaExtensions, jisp)
+    • system scope   – l2fprod-common-* (the Central artifacts differ)
 
   Ant → Maven lifecycle mapping
   ════════════════════════════
@@ -301,16 +300,11 @@
       <groupId>org.jdom</groupId><artifactId>jdom2</artifactId><version>2.0.6.1</version>
     </dependency>
     <!--
-      castor:castor:0.9.4.3 on Maven Central has a different API from the bundled JAR
-      (missing getGlobalElements(), getIncludedSchemas() on Schema). Kept as system scope.
+      CyberNeko neko-htmlunit 4.13.0 replaces nekohtml 1.9.22. The parser
+      package is org.htmlunit.cyberneko. The desktop file stays lib/nekohtml.jar.
     -->
     <dependency>
-      <groupId>com.vendor</groupId><artifactId>castor</artifactId><version>local</version>
-      <scope>system</scope><systemPath>${lib}/castor.jar</systemPath>
-    </dependency>
-    <dependency>
-      <!-- Upgraded from 0.9.5 (not on Central) to 1.9.22 -->
-      <groupId>net.sourceforge.nekohtml</groupId><artifactId>nekohtml</artifactId><version>1.9.22</version>
+      <groupId>org.htmlunit</groupId><artifactId>neko-htmlunit</artifactId><version>4.13.0</version>
     </dependency>
     <dependency>
       <groupId>isorelax</groupId><artifactId>isorelax</artifactId><version>20030108</version>
@@ -436,24 +430,6 @@
     <dependency>
       <groupId>org.apache.httpcomponents.client5</groupId><artifactId>httpclient5</artifactId><version>5.6.5</version>
     </dependency>
-    <dependency>
-      <groupId>bsf</groupId><artifactId>bsf</artifactId><version>2.4.0</version>
-    </dependency>
-
-    <!-- ── WebDAV ── -->
-    <!--
-      Slide stays, but its commons-httpclient 2.0.2 and jdom 1.0 transitives
-      do not. Remote open and save use HttpClient 5, and nothing loads the
-      Slide classes that import org.jdom.
-    -->
-    <dependency>
-      <groupId>slide</groupId><artifactId>slide-webdavlib</artifactId><version>2.1</version>
-      <exclusions>
-        <exclusion><groupId>commons-httpclient</groupId><artifactId>commons-httpclient</artifactId></exclusion>
-        <exclusion><groupId>jdom</groupId><artifactId>jdom</artifactId></exclusion>
-      </exclusions>
-    </dependency>
-
     <!-- ── Office file formats ── -->
     <!--
       POI 6.0.0 replaces poi:poi 2.5.1. Import stays on HSSF .xls;
@@ -548,11 +524,6 @@
     <!-- Apple Extensions stub for compiling on non-macOS JDKs -->
     <dependency>
       <groupId>com.apple</groupId><artifactId>AppleJavaExtensions</artifactId><version>1.4</version>
-    </dependency>
-
-    <!-- JDIC – Java Desktop Integration Components (abandoned) -->
-    <dependency>
-      <groupId>org.jdesktop.jdic</groupId><artifactId>jdic</artifactId><version>0.9.5</version>
     </dependency>
 
     <!-- JISP B-tree index library (not published to Central) -->

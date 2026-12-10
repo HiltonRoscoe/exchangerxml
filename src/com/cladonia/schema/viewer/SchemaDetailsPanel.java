@@ -15,7 +15,7 @@ import javax.swing.JPanel;
 import javax.swing.JTextField;
 
 import org.bounce.FormLayout;
-import org.exolab.castor.xml.schema.Schema;
+import com.cladonia.schema.xsd.Schema;
 
 import com.cladonia.xngreditor.URLUtilities;
 

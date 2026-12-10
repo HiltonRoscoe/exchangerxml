@@ -21,7 +21,7 @@ import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
 
-import org.exolab.castor.xml.schema.Schema;
+import com.cladonia.schema.xsd.Schema;
 
 /**
  * The dialog that shows the details for the dialog.

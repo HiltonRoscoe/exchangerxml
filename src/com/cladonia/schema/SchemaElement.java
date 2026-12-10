@@ -11,17 +11,17 @@ package com.cladonia.schema;
 import java.util.Enumeration;
 import java.util.Vector;
 
-//import org.exolab.castor.xml.schema.Annotation;
-import org.exolab.castor.xml.schema.AnyType;
-import org.exolab.castor.xml.schema.BlockList;
-import org.exolab.castor.xml.schema.ComplexType;
-//import org.exolab.castor.xml.schema.Documentation;
-import org.exolab.castor.xml.schema.ElementDecl;
-import org.exolab.castor.xml.schema.FinalList;
-import org.exolab.castor.xml.schema.Form;
-import org.exolab.castor.xml.schema.Schema;
-import org.exolab.castor.xml.schema.SimpleType;
-import org.exolab.castor.xml.schema.XMLType;
+//import com.cladonia.schema.xsd.Annotation;
+import com.cladonia.schema.xsd.AnyType;
+import com.cladonia.schema.xsd.BlockList;
+import com.cladonia.schema.xsd.ComplexType;
+//import com.cladonia.schema.xsd.Documentation;
+import com.cladonia.schema.xsd.ElementDecl;
+import com.cladonia.schema.xsd.FinalList;
+import com.cladonia.schema.xsd.Form;
+import com.cladonia.schema.xsd.Schema;
+import com.cladonia.schema.xsd.SimpleType;
+import com.cladonia.schema.xsd.XMLType;
 
 /**
  * The schema element.

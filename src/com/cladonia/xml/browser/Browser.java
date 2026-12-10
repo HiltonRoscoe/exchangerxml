@@ -17,11 +17,6 @@ import java.net.URL;
 import javax.swing.ImageIcon;
 import javax.swing.JPanel;
 
-//import org.jdesktop.jdic.browser.WebBrowser;
-//import org.jdesktop.jdic.browser.WebBrowserEvent;
-//import org.jdesktop.jdic.browser.WebBrowserListener;
-
-
 import com.cladonia.xml.ExchangerDocument;
 import com.cladonia.xml.XElement;
 import com.cladonia.xml.XngrURLUtilities;

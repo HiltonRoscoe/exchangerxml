@@ -28,7 +28,6 @@
 	<classpathentry kind="lib" path="lib/batik-svgbrowser.jar"/>
 	<classpathentry kind="lib" path="lib/xmlgraphics-commons.jar"/>
 	<classpathentry kind="lib" path="lib/bounce.jar"/>
-	<classpathentry kind="lib" path="lib/bsf.jar"/>
 	<classpathentry kind="lib" path="lib/commons.jar"/>
 	<classpathentry kind="lib" path="lib/httpclient5.jar"/>
 	<classpathentry kind="lib" path="lib/httpcore5.jar"/>
@@ -43,11 +42,9 @@
 	<classpathentry kind="lib" path="lib/commons-io.jar"/>
 	<classpathentry kind="lib" path="lib/fontbox.jar"/>
 	<classpathentry kind="lib" path="lib/pdfbox-io.jar"/>
-	<classpathentry kind="lib" path="lib/jakarta-slide-webdav.jar"/>
 	<classpathentry kind="lib" path="lib/jaxen-1.1.1.jar"/>
 	<classpathentry kind="lib" path="lib/jaxp.jar"/>
 	<classpathentry kind="lib" path="lib/jcalendar.jar"/>
-	<classpathentry kind="lib" path="lib/jdic.jar"/>
 	<classpathentry kind="lib" path="lib/jdom.jar"/>
 	<classpathentry kind="lib" path="lib/jh.jar"/>
 	<classpathentry kind="lib" path="lib/jing.jar"/>
@@ -83,6 +80,5 @@
 	<classpathentry kind="lib" path="lib/xml-apis.jar"/>
 	<classpathentry kind="lib" path="lib/xmlsec.jar"/>
 	<classpathentry kind="lib" path="lib/isorelax.jar"/>
-	<classpathentry kind="lib" path="lib/castor.jar"/>
 	<classpathentry kind="output" path="bin"/>
 </classpath>

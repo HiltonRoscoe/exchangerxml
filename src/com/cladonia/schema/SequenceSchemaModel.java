@@ -9,7 +9,7 @@
 
 package com.cladonia.schema;
 
-import org.exolab.castor.xml.schema.Group;
+import com.cladonia.schema.xsd.Group;
 
 /**
  * The Sequence Schema Content Model.
