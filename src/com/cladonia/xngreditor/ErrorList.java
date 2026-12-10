@@ -13,8 +13,6 @@ import java.util.Collections;
 import java.util.Comparator;
 import java.util.Vector;
 
-import org.apache.commons.collections.ComparatorUtils;
-
 import com.cladonia.xml.ExchangerDocument;
 import com.cladonia.xml.XMLError;
 
