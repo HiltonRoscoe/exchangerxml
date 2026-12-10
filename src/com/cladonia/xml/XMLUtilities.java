@@ -26,7 +26,10 @@ import java.net.MalformedURLException;
 import java.net.URL;
 import java.net.URLConnection;
 import java.nio.charset.Charset;
+import java.util.Collections;
+import java.util.HashSet;
 import java.util.Iterator;
+import java.util.Set;
 import java.util.SortedMap;
 import java.util.StringTokenizer;
 import java.util.ArrayList;
@@ -69,6 +72,7 @@ import org.dom4j.Element;
 import org.dom4j.Namespace;
 import org.dom4j.Attribute;
 import org.w3c.dom.Document;
+import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
 import org.xml.sax.EntityResolver;
 import org.xml.sax.ErrorHandler;
@@ -2590,7 +2594,7 @@ public class XMLUtilities {
  		if ((xpathPred != null) && (!xpathPred.equals("")))
  		{
  			String xpath = "(//. | //@* | //namespace::*)["+xpathPred+"]";
- 			Map mappings = props.getPrefixNamespaceMappings();
+ 			Map mappings = props == null ? Collections.emptyMap() : props.getPrefixNamespaceMappings();
  			
  			// get the w3c doc
  			Document w3cDoc =  document.getW3CDocument();
@@ -2604,7 +2608,7 @@ public class XMLUtilities {
  				String prefix = (String)iterator.next();
  				String namespace = (String)mappings.get(prefix);
  				
- 				ele = XMLUtils.createDSctx(w3cDoc,prefix,namespace);
+ 				ele = createNamespaceContext(w3cDoc,prefix,namespace);
  				
  				while (iterator.hasNext())
  				{
@@ -2621,8 +2625,13 @@ public class XMLUtilities {
  			Canonicalizer c14n = Canonicalizer.getInstance(name);
  		
  			try{
- 				byte[] out = c14n.canonicalizeXPathNodeSet(nl);
- 				return (new String(out,Canonicalizer.ENCODING));
+ 				Set<Node> nodes = new HashSet<Node>();
+ 				for (int i = 0; i < nl.getLength(); i++) {
+ 					nodes.add(nl.item(i));
+ 				}
+ 				ByteArrayOutputStream output = new ByteArrayOutputStream();
+ 				c14n.canonicalizeXPathNodeSet(nodes, output);
+ 				return (new String(output.toByteArray(),Canonicalizer.ENCODING));
  			}
  			catch(Exception e)
 			{
@@ -2634,8 +2643,9 @@ public class XMLUtilities {
  			Canonicalizer c14n = Canonicalizer.getInstance(name);
  			try{
  				Document doc = document.getW3CDocument();
- 				byte[] out = c14n.canonicalizeSubtree(doc);
- 				return (new String(out,Canonicalizer.ENCODING));
+ 				ByteArrayOutputStream output = new ByteArrayOutputStream();
+ 				c14n.canonicalizeSubtree(doc, output);
+ 				return (new String(output.toByteArray(),Canonicalizer.ENCODING));
  			}
  			catch(Exception e)
 			{
@@ -2647,4 +2657,17 @@ public class XMLUtilities {
  		return null;
  		 		
  	}
+
+	/**
+	 * Builds the XPath namespace context element that xmlsec 1.x exposed as
+	 * XMLUtils.createDSctx. Santuario 4 no longer ships that helper.
+	 */
+	private static org.w3c.dom.Element createNamespaceContext(Document doc, String prefix, String namespace) {
+		if (prefix == null || prefix.trim().length() == 0) {
+			throw new IllegalArgumentException("You must supply a prefix");
+		}
+		org.w3c.dom.Element ctx = doc.createElementNS(null, "namespaceContext");
+		ctx.setAttributeNS("http://www.w3.org/2000/xmlns/", "xmlns:" + prefix.trim(), namespace);
+		return ctx;
+	}
 } 
