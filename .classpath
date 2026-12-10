@@ -59,6 +59,10 @@
 	<classpathentry kind="lib" path="lib/MDateSelector.jar"/>
 	<classpathentry kind="lib" path="lib/nekohtml.jar"/>
 	<classpathentry kind="lib" path="lib/poi.jar"/>
+	<classpathentry kind="lib" path="lib/commons-collections4.jar"/>
+	<classpathentry kind="lib" path="lib/commons-math3.jar"/>
+	<classpathentry kind="lib" path="lib/commons-codec.jar"/>
+	<classpathentry kind="lib" path="lib/SparseBitSet.jar"/>
 	<classpathentry kind="lib" path="lib/resolver.jar" sourcepath="E:/Downloads/xml-commons-1.0.b2.zip"/>
 	<classpathentry kind="lib" path="lib/rome-0.9.jar"/>
 	<classpathentry kind="lib" path="lib/rome-fetcher-0.9.jar"/>

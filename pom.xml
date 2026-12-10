@@ -428,8 +428,12 @@
     </dependency>
 
     <!-- ── Office file formats ── -->
+    <!--
+      POI 6.0.0 replaces poi:poi 2.5.1. Import stays on HSSF .xls;
+      poi-ooxml is not added.
+    -->
     <dependency>
-      <groupId>poi</groupId><artifactId>poi</artifactId><version>2.5.1</version>
+      <groupId>org.apache.poi</groupId><artifactId>poi</artifactId><version>6.0.0</version>
     </dependency>
     <!--
       XMLBeans 5.4.1 replaces xmlbeans:xbean 2.2.0 and xmlbeans:xbean_xpath 2.2.0.
